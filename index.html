@@ -1,0 +1,5007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Gentleman's Private Archive</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="entranceMusic" autoplay loop preload="auto">
+        <source
+            src="backgroundmusic/amoremioaiutami.mp3"
+            type="audio/mpeg"
+        >
+    </audio>
+
+    <audio id="archiveMusic" loop preload="auto">
+        <source
+            src="backgroundmusic/amoreinfiore.mp3"
+            type="audio/mpeg"
+        >
+    </audio>
+
+    <button id="musicButton" class="music-button" type="button">
+        🎻 Enable Music
+    </button>
+
+    <!-- LOGIN SCREEN -->
+
+    <main id="loginScreen" class="screen">
+
+        <div class="login-card">
+
+            <h1>The Gentleman's Private Archive</h1>
+
+            <img
+                src="images/loginpfp.gif"
+                alt="Animated profile picture"
+                class="profile-picture"
+            >
+
+            <p class="subtitle">
+                RESTRICTED ACCESS
+            </p>
+
+            <p class="description">
+                Some doors are better left unopened.
+            </p>
+
+            <p class="username-label">
+                USERNAME
+            </p>
+
+            <h2 class="godfather-name">
+                GODFATHER
+            </h2>
+
+            <form id="loginForm">
+
+                <label for="password">
+                    PASSWORD
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit" class="main-button">
+                    REQUEST ACCESS
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- INCORRECT PASSWORD SCREEN -->
+
+    <section id="errorScreen" class="screen hidden">
+
+        <div class="message-card">
+
+            <h1>Access Denied</h1>
+
+            <p>
+                How disappointing.
+            </p>
+
+            <p>
+                For someone who prides himself on intelligence,
+                this is rather unfortunate.
+            </p>
+
+            <button id="tryAgain" class="main-button" type="button">
+                TRY AGAIN, IF YOU MUST
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SUCCESS SCREEN -->
+
+    <section id="successScreen" class="screen hidden">
+
+        <div class="message-card">
+
+            <h1>Identity Confirmed</h1>
+
+            <p>
+                Ah. There you are.
+            </p>
+
+            <p>
+                I've been expecting you.
+            </p>
+
+            <button id="enterArchive" class="main-button" type="button">
+                ENTER THE ARCHIVE
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL QUESTION -->
+
+    <section id="questionScreen" class="screen hidden">
+
+        <div class="message-card">
+
+            <h1>One Final Question, Godfather.</h1>
+
+            <p>
+                Before you're granted access,
+                the council requires a declaration.
+            </p>
+
+            <h2>Are you in love with Enola?</h2>
+
+            <div id="answerButtons" class="answer-buttons">
+
+                <button id="yesButton" class="main-button" type="button">
+                    YES, I AM
+                </button>
+
+                <button id="noButton" class="main-button" type="button">
+                    NO, I'M NOT
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DECLARATION SCREEN -->
+
+    <section id="declarationScreen" class="screen hidden">
+
+        <div class="message-card">
+
+            <h1>Declaration Recorded</h1>
+
+            <p>
+                How lovely.
+            </p>
+
+            <p>
+                I knew you'd eventually come to your senses.
+            </p>
+
+            <button id="proceedArchive" class="main-button" type="button">
+                PROCEED TO THE ARCHIVE
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN ARCHIVE -->
+
+    <section id="archiveScreen" class="screen hidden">
+
+        <div class="archive-container">
+
+            <h1>The Gentleman's Private Archive</h1>
+
+            <p class="archive-intro">
+                An assortment of peculiar discoveries concerning
+                one particularly interesting individual.
+            </p>
+
+            <h2>The Personal Collection</h2>
+
+            <div class="archive-menu">
+
+                <button id="openColourStudyBtn" class="archive-button" type="button">
+                    🎨 The Colour Study
+                </button>
+
+                <button id="openPursuitsBtn" class="archive-button" type="button">
+                    🎭 The Subject's Pursuits
+                </button>
+
+                <button
+    id="openCinematicLibraryBtn"
+    class="archive-button"
+    type="button"
+>
+    📚 The Gentleman's Library
+</button>
+
+                <button id="openSoundArchiveBtn" class="archive-button" type="button">
+    🎻 The Sound Archive
+</button>
+
+
+<button
+    id="openLiteraryLibraryBtn"
+    class="archive-button"
+    type="button"
+>
+    📚 The Gentleman's Literary Library
+</button>
+            
+
+
+
+            </div>
+
+            <h2>The Hannibal Collection</h2>
+
+            <div class="archive-menu">
+
+                <button id="openHannigramBtn" class="archive-button" type="button">
+                    🥀 Hannibal × Will
+                </button>
+
+               <button
+  id="hannibalScrapbookBtn"
+  class="archive-button"
+  type="button"
+>
+  🩸 Hannibal Scrapbook
+</button>
+
+            </div>
+
+            <h2>The Botanical Collection</h2>
+
+            <div class="archive-menu">
+
+                <button id="openBaccaraBtn" class="archive-button" type="button">
+                    🥀 The Conservatory
+                </button>
+
+            </div>
+
+            <h2>The Enola Collection</h2>
+
+            <div class="archive-menu">
+
+                <button id="openRomanceCourtBtn" class="archive-button" type="button">
+                    🍷 Crimes Against Romance
+                </button>
+
+                <button id="openPsychBtn" class="archive-button" type="button">
+                    🧠 Psychological Evaluation
+                </button>
+
+                <button id="openCharacterBreachBtn" class="archive-button" type="button">
+                    📸 Character Breach Archives
+                </button>
+<button
+  id="evidenceBoardBtn"
+  class="archive-button"
+  type="button"
+>
+  🩸 Evidence Board
+</button>
+
+
+                <button
+    id="openMirrorBtn"
+    class="archive-button"
+    type="button"
+>
+    🪞 The Mirror
+</button>
+
+            </div>
+
+            <h2>The Locked Collection</h2>
+
+            <div class="archive-menu">
+
+                <button
+  id="interrogationRoomBtn"
+  class="archive-button"
+  type="button"
+>
+  🕵️ Interrogation Room
+</button>
+
+                
+                <button
+  id="openIntellectualTrialsBtn"
+  class="archive-button"
+  type="button"
+>
+  🗝️ Intellectual Trials & Rewards
+</button>
+                <button
+    id="openForbiddenGalleryBtn"
+    class="archive-button"
+    type="button"
+>
+    🩸 Forbidden Gallery
+</button>
+
+                <button
+    id="openCorrespondenceBtn"
+    class="archive-button"
+    type="button"
+>
+    💌 Sealed Correspondence
+</button>
+                <button
+  id="openWhenBtn"
+  class="archive-button"
+  type="button"
+>
+  💌 Open When Letters
+</button>
+                <button
+  id="openGodfatherSimulatorBtn"
+  class="archive-button"
+  type="button"
+>
+  🎭 The Godfather Simulator
+</button>
+
+                <button
+  id="finalConfessionBtn"
+  class="archive-button"
+  type="button"
+>
+  💌 Final Confession
+</button>
+
+<button
+  id="listeningObligationBtn"
+  class="archive-button"
+  type="button"
+>
+  🎧 The Listening Obligation
+</button>
+
+<button
+  id="devotionChamberBtn"
+  class="archive-button"
+  type="button"
+>
+  🕯️ The Devotion Chamber
+</button>
+            </div>
+
+            <p class="archive-footer">
+                Curiosity is a rather dangerous habit, Godfather.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- HANNIGRAM SCRAPBOOK -->
+
+    <section id="hannigramScreen" class="hannigram-screen hidden">
+
+        <div class="hannigram-content">
+
+            <button id="hannigramBackBtn" class="hannigram-back" type="button">
+                ← Back to Archive
+            </button>
+
+            <header class="hannigram-header">
+
+                <h1>Hannigram</h1>
+
+                <p class="hannigram-message">
+                    You're Hannibal, and I'm Will.
+                    <br><br>
+                    Which means we're obviously, undeniably,
+                    TOTALLY in love.
+                    <br><br>
+                    And guess what?
+                    <br><br>
+                    <span>OUR SHIP NAME IS HANNIGRAM.</span>
+                    <br><br>
+                    HEHEHEHEHEHEHEHEHEHE.
+                </p>
+
+            </header>
+
+            <div class="hannigram-divider"></div>
+
+            <!-- ALL 36 FILES APPEAR HERE -->
+            <div id="hannigramGallery" class="hannigram-gallery"></div>
+
+            <div class="hannigram-ending">
+
+                <p>
+                    Sooooo, Adrikins...
+                    <br>
+                    Are you finally going to admit we're in love?
+                </p>
+
+                <button id="hannigramDenyBtn" class="hannigram-deny" type="button">
+                    I DENY THESE ALLEGATIONS
+                </button>
+
+                <p
+                    id="hannigramDenialResponse"
+                    class="hannigram-response hidden"
+                >
+                    TOO BAD. WE'RE HANNIGRAM NOW /ᐠ > ˕ <マ ₊˚⊹♡
+                    <br>
+                    HEHEHEHEHEHEHEHE.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BLACK BACCARA CONSERVATORY -->
+
+    <section id="baccaraScreen" class="baccara-screen hidden">
+
+        <!-- CINEMATIC INTRODUCTION -->
+
+        <div id="baccaraIntro" class="baccara-intro">
+
+            <div class="baccara-cinematic">
+
+                <div class="baccara-light"></div>
+
+                <div class="baccara-rose-stage">
+
+                    <img
+                        src="blackbaccara/rose17.jpg"
+                        alt="Dark Black Baccara rosebud"
+                        class="baccara-rose baccara-rosebud"
+                    >
+
+                    <img
+                        src="blackbaccara/rose10.jpg"
+                        alt="Blooming Black Baccara rose"
+                        class="baccara-rose baccara-openrose"
+                    >
+
+                </div>
+
+                <div class="baccara-cinematic-text">
+
+                    <h1>Black Baccara</h1>
+
+                    <p>
+                        For a gentleman whose favourite flower
+                        did not go unnoticed.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ACTUAL SCRAPBOOK -->
+
+        <div id="baccaraPage" class="baccara-page hidden">
+
+            <div class="baccara-container">
+
+                <button id="baccaraBackBtn" class="baccara-back" type="button">
+                    ← Back to Archive
+                </button>
+
+                <header class="baccara-header">
+
+                    <h1>Black Baccara</h1>
+
+                    <p>
+                        I thought a gentleman with such peculiar tastes
+                        deserved something equally peculiar.
+                    </p>
+
+                    <p class="baccara-secret">
+                        Surprised, Adrikins? Hehehe. you probably didn't expect me to know one of your favourite flowers, did you?, heh
+                    </p>
+
+                </header>
+
+                <div id="baccaraGallery" class="baccara-gallery"></div>
+
+                <div class="baccara-final-note">
+
+                    <h2>A Rose for the Godfather</h2>
+
+                    <p>
+                        Of all the flowers I could have chosen,
+                        I thought you might appreciate this one beacause its your favourite of course.
+                    </p>
+
+                    <p>
+                        Consider this a little reminder that I
+                        notice things more than I let on.
+                    </p>
+
+                    <p class="baccara-signature">
+                        With affection and entirely innocent intentions,
+                        <br>
+                        PS, your favourite kitty (˵◝ ⩊ ◜˵マ
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- THE COLOUR STUDY -->
+
+    <section id="colourStudyScreen" class="colour-study-screen hidden">
+
+        <div class="colour-study-background"></div>
+        <div id="colourStudyLighting" class="colour-study-lighting"></div>
+
+        <div class="colour-study-container">
+
+            <button
+                id="colourStudyBackBtn"
+                class="colour-study-back"
+                type="button"
+            >
+                ← Back to Archive
+            </button>
+
+            <!-- INTRODUCTION -->
+
+            <div id="colourStudyIntro" class="colour-study-intro">
+
+                <p class="colour-study-eyebrow">
+                    THE GENTLEMAN'S PRIVATE ARCHIVE
+                </p>
+
+                <h1>The Colour Study</h1>
+
+                <p class="colour-study-subtitle">
+                    Six Shades of a Rather Peculiar Gentleman
+                </p>
+
+                <p class="colour-study-description">
+                    A careful examination of six colours
+                    belonging to one exceptionally dramatic individual.
+                </p>
+
+                <button
+                    id="beginColourStudyBtn"
+                    class="colour-study-main-button"
+                    type="button"
+                >
+                    BEGIN EXAMINATION
+                </button>
+
+            </div>
+
+            <!-- SIX CHAMBERS -->
+
+            <div id="colourStudyChamber" class="colour-study-chamber hidden">
+
+                <div class="colour-study-progress">
+                    <span id="colourStudyNumber">01 / 06</span>
+                    <span>THE PERSONAL COLOUR COLLECTION</span>
+                </div>
+
+                <h2 id="colourStudyTitle"></h2>
+
+                <p
+                    id="colourStudyCaption"
+                    class="colour-study-caption"
+                ></p>
+
+                <div
+                    id="colourStudyGallery"
+                    class="colour-study-gallery"
+                ></div>
+
+                <div class="colour-study-navigation">
+
+                    <button
+                        id="previousColourBtn"
+                        class="colour-study-nav-button"
+                        type="button"
+                    >
+                        ← PREVIOUS
+                    </button>
+
+                    <button
+                        id="nextColourBtn"
+                        class="colour-study-nav-button"
+                        type="button"
+                    >
+                        NEXT →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- FINAL MESSAGE -->
+
+            <div id="colourStudyEnding" class="colour-study-ending hidden">
+
+                <p class="colour-study-eyebrow">
+                    EXAMINATION COMPLETE
+                </p>
+
+                <h2>Final Observations</h2>
+
+                <p>
+                    Six colours.
+                    <br><br>
+                    Not one remotely cheerful shade.
+                    <br><br>
+                    Godfather, your commitment to looking
+                    like the final boss of a gothic novel
+                    is genuinely admirable.
+                </p>
+
+                <p class="colour-study-signature">
+                    With entirely unbiased observations,
+                    <br>
+                    Adrian.
+                </p>
+
+                <button
+                    id="restartColourStudyBtn"
+                    class="colour-study-main-button"
+                    type="button"
+                >
+                    EXAMINE AGAIN
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CRIMES AGAINST ROMANCE -->
+
+    <section id="romanceCourtScreen" class="romance-court-screen hidden">
+
+        <div class="romance-court-overlay">
+
+            <button
+                id="romanceCourtBackBtn"
+                class="romance-court-back"
+                type="button"
+            >
+                ← Back to Archive
+            </button>
+
+            <header class="romance-court-header">
+
+                <p class="romance-court-eyebrow">
+                    THE COURT OF ENOLA
+                </p>
+
+                <h1>Crimes Against Romance</h1>
+
+                <p class="romance-court-subtitle">
+                    The People vs. Godfather
+                </p>
+
+                <p class="romance-court-intro">
+                    The defendant stands accused of multiple
+                    counts of suspiciously romantic behaviour.
+                    <br><br>
+                    The prosecution has prepared nine exhibits.
+                    <br><br>
+                    Godfather, you may attempt to defend yourself.
+                    It will not help.
+                </p>
+
+            </header>
+
+            <div class="romance-court-divider">⚖ ✦ ⚖</div>
+
+            <h2 class="romance-court-section-title">
+                The Evidence Collection
+            </h2>
+
+            <p class="romance-court-instruction">
+                Select an exhibit to examine the allegations.
+            </p>
+
+            <div
+                id="romanceEvidenceGallery"
+                class="romance-evidence-gallery"
+            ></div>
+
+            <!-- EVIDENCE MODAL -->
+
+            <div
+                id="romanceEvidenceModal"
+                class="romance-evidence-modal hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="romanceModalTitle"
+            >
+
+                <div class="romance-modal-card">
+
+                    <button
+                        id="closeRomanceModal"
+                        class="romance-modal-close"
+                        type="button"
+                        aria-label="Close exhibit"
+                    >
+                        ×
+                    </button>
+
+                    <img
+                        id="romanceModalImage"
+                        alt="Evidence exhibit"
+                    >
+
+                    <h2 id="romanceModalTitle"></h2>
+
+                    <p id="romanceModalText"></p>
+
+                </div>
+
+            </div>
+
+            <!-- VERDICT -->
+
+            <div class="romance-verdict">
+
+                <h2>The Final Verdict</h2>
+
+                <img
+                    src="romancecourt/verdict.jpg"
+                    alt="Antique judge's gavel"
+                    class="romance-verdict-image"
+                >
+
+                <p>
+                    After reviewing the evidence,
+                    the court has reached its decision.
+                </p>
+
+                <h3>GUILTY OF CRIMES AGAINST ROMANCE.</h3>
+
+                <p class="romance-sentence">
+                    Sentence: An indefinite period of enduring
+                    my affection and terrible pickup lines.
+                </p>
+
+                <button
+                    id="romanceAppealBtn"
+                    class="romance-appeal-button"
+                    type="button"
+                >
+                    I DEMAND AN APPEAL
+                </button>
+
+                <p
+                    id="romanceAppealResponse"
+                    class="romance-appeal-response hidden"
+                    aria-live="polite"
+                >
+                    APPEAL DENIED.
+                    <br>
+                    THE JUDGE IS ME.
+                    <br>
+                    WHAT DID YOU EXPECT?!
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- THE SUBJECT'S PURSUITS -->
+
+    <section id="pursuitsScreen" class="pursuits-screen hidden">
+
+        <div class="pursuits-container">
+
+            <button
+                id="pursuitsBackBtn"
+                class="pursuits-back"
+                type="button"
+            >
+                ← Back to Archive
+            </button>
+
+            <header class="pursuits-header">
+
+                <p class="pursuits-eyebrow">
+                    THE GENTLEMAN'S PRIVATE ARCHIVE
+                </p>
+
+                <h1>The Subject's Pursuits</h1>
+
+                <p class="pursuits-subtitle">
+                    An Examination of a Rather Complicated Gentleman
+                </p>
+
+                <p class="pursuits-intro">
+                    I asked about your hobbies, Godfather.
+                    <br><br>
+                    You presented what appears to be an entire university curriculum.
+                    <br><br>
+                    Naturally, I have documented everything.
+                </p>
+
+            </header>
+
+            <div class="pursuits-ornament">✦ 🥀 ✦</div>
+
+            <p class="pursuits-instruction">
+                Select a collection to examine its contents.
+            </p>
+
+            <div
+                id="pursuitsCollections"
+                class="pursuits-collections"
+            ></div>
+
+            <div
+                id="pursuitsDetails"
+                class="pursuits-details hidden"
+            >
+
+                <button
+                    id="closePursuitsDetails"
+                    class="pursuits-close"
+                    type="button"
+                >
+                    ← Return to Collections
+                </button>
+
+                <h2 id="pursuitsDetailsTitle"></h2>
+
+                <p
+                    id="pursuitsDetailsSubtitle"
+                    class="pursuits-details-subtitle"
+                ></p>
+
+                <ol
+                    id="pursuitsHobbyList"
+                    class="pursuits-hobby-list"
+                ></ol>
+
+                <p
+                    id="pursuitsCommentary"
+                    class="pursuits-commentary"
+                ></p>
+
+            </div>
+
+            <footer class="pursuits-footer">
+
+                <h2>Final Observations</h2>
+
+                <p>
+                    Godfather, I asked about your hobbies,
+                    not the academic requirements for becoming
+                    a nineteenth-century criminal mastermind.
+                </p>
+
+                <p>
+                    Do you ever just sit down and watch a silly little cartoon?
+                </p>
+
+                <p class="pursuits-signature">
+                    With affection and mild concern,
+                    <br>
+                    Enola.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+    <!-- CHARACTER BREACH ARCHIVES -->
+
+    <section id="characterBreachScreen" class="breach-screen hidden">
+
+        <div class="breach-container">
+
+            <button
+                id="breachBackBtn"
+                class="breach-back"
+                type="button"
+            >
+                ← Back to Archive
+            </button>
+
+            <header class="breach-header">
+
+                <p class="breach-eyebrow">
+                    CONFIDENTIAL SUBJECT FILES
+                </p>
+
+                <h1>Character Breach Archives</h1>
+
+                <p class="breach-subtitle">
+                    The Godfather Out-of-Character Files
+                </p>
+
+                <p class="breach-intro">
+                    Sixteen documented occasions on which the subject
+                    temporarily abandoned his carefully constructed persona.
+                    <br><br>
+                    Godfather, you have some explaining to do.
+                </p>
+
+            </header>
+
+            <div class="breach-divider">✦ 🖤 ✦</div>
+
+            <p class="breach-instruction">
+                Select a file to examine the evidence.
+            </p>
+
+            <div
+                id="breachGallery"
+                class="breach-gallery"
+            ></div>
+
+            <!-- ENLARGED SCREENSHOT -->
+
+            <div
+                id="breachModal"
+                class="breach-modal hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="breachModalTitle"
+            >
+
+                <div class="breach-modal-content">
+
+                    <button
+                        id="breachModalClose"
+                        class="breach-modal-close"
+                        type="button"
+                        aria-label="Close screenshot"
+                    >
+                        ×
+                    </button>
+
+                    <h2 id="breachModalTitle"></h2>
+
+                    <img
+                        id="breachModalImage"
+                        alt="Enlarged character breach evidence"
+                    >
+
+                    <p id="breachModalCaption"></p>
+
+                </div>
+
+            </div>
+
+            <footer class="breach-footer">
+
+                <h2>Final Observations</h2>
+
+                <p>
+                    Sixteen documented breaches.
+                    <br><br>
+                    One increasingly compromised reputation.
+                    <br><br>
+                    Godfather, I regret to inform you that
+                    your intimidating persona has suffered
+                    irreparable damage.
+                </p>
+
+                <p class="breach-signature">
+                    With affection and absolutely no remorse,
+                    <br>
+                    Enola.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+    <!-- PSYCHOLOGICAL EVALUATION -->
+    <!-- Restored missing section -->
+
+    <section id="psychScreen" class="psych-screen hidden">
+
+        <div class="psych-container">
+
+            <button
+                id="psychBackBtn"
+                class="psych-back"
+                type="button"
+            >
+                ← Back to Archive
+            </button>
+
+            <header class="psych-header">
+
+                <p class="psych-eyebrow">
+                    CONFIDENTIAL SUBJECT ASSESSMENT
+                </p>
+
+                <h1>Psychological Evaluation</h1>
+
+                <p class="psych-subtitle">
+                    An Entirely Unqualified Assessment of Godfather
+                </p>
+
+                <p class="psych-intro">
+                    The subject has demonstrated an alarming commitment
+                    to mystery, intellectual intimidation, and denying
+                    the obvious.
+                    <br><br>
+                    Enola has therefore decided to investigate.
+                </p>
+
+            </header>
+
+            <div class="psych-images">
+
+                <img
+                    src="psychological/brain.jpg"
+                    alt="Vintage brain illustration"
+                >
+
+                <img
+                    src="psychological/inkblot.jpg"
+                    alt="Abstract inkblot"
+                >
+
+                <img
+                    src="psychological/file.jpg"
+                    alt="Confidential dossier"
+                >
+
+                <img
+                    src="psychological/clock.jpg"
+                    alt="Antique clock"
+                >
+
+            </div>
+
+            <!-- START PANEL -->
+
+            <div id="psychStart" class="psych-panel">
+
+                <h2>Subject: Godfather</h2>
+
+                <p>
+                    Five questions.
+                    <br>
+                    One suspicious gentleman.
+                    <br>
+                    Absolutely no recognised psychological qualifications.
+                </p>
+
+                <button
+                    id="psychBeginBtn"
+                    class="psych-button"
+                    type="button"
+                >
+                    BEGIN EVALUATION
+                </button>
+
+            </div>
+
+            <!-- QUIZ PANEL -->
+
+            <div id="psychQuiz" class="psych-panel hidden">
+
+                <p
+                    id="psychProgress"
+                    class="psych-progress"
+                ></p>
+
+                <h2 id="psychQuestion"></h2>
+
+                <div
+                    id="psychAnswers"
+                    class="psych-answers"
+                ></div>
+
+                <div class="psych-meter">
+
+                    <p>LEVEL OF SUSPICION</p>
+
+                    <div class="psych-meter-track">
+
+                        <div
+                            id="psychMeterFill"
+                            class="psych-meter-fill"
+                        ></div>
+
+                    </div>
+
+                    <span id="psychMeterValue">0%</span>
+
+                </div>
+
+                <p
+                    id="psychCommentary"
+                    class="psych-commentary"
+                ></p>
+
+            </div>
+
+            <!-- RESULT PANEL -->
+
+            <div id="psychResult" class="psych-panel hidden">
+
+                <p class="psych-eyebrow">
+                    ASSESSMENT COMPLETE
+                </p>
+
+                <h2>Final Diagnosis</h2>
+
+                <h3>CHRONIC GODFATHER SYNDROME</h3>
+
+                <p>
+                    Symptoms include excessive mystery,
+                    intellectual theatrics, dramatic colour preferences,
+                    and a suspicious tolerance for Enola.
+                </p>
+
+                <p
+                    id="psychFinalScore"
+                    class="psych-final-score"
+                ></p>
+
+                <p class="psych-disclaimer">
+                    This is a joke, not an actual psychological assessment.
+                </p>
+
+                <button
+                    id="psychRetakeBtn"
+                    class="psych-button"
+                    type="button"
+                >
+                    RETAKE EVALUATION
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================
+     THE GENTLEMAN'S CINEMATIC LIBRARY
+========================================= -->
+
+<section id="cinematicLibraryScreen"
+         class="cinematic-library-screen hidden">
+
+    <div class="cinematic-library-container">
+
+        <!-- BACK TO MAIN ARCHIVE -->
+
+        <button
+            id="cinematicBackBtn"
+            class="cinematic-back"
+            type="button"
+        >
+            ← Back to Archive
+        </button>
+
+        <!-- GRAND ENTRANCE -->
+
+        <header id="cinematicEntrance"
+                class="cinematic-entrance">
+
+            <p class="cinematic-eyebrow">
+                THE GENTLEMAN'S PRIVATE ARCHIVE
+            </p>
+
+            <h1>The Gentleman's Cinematic Library</h1>
+
+            <p class="cinematic-subtitle">
+                The Private Picture Palace of Godfather
+            </p>
+
+            <p class="cinematic-introduction">
+                Godfather, I asked for your favourite films and series.
+                <br><br>
+                You responded with what appears to be an entire
+                curriculum in psychological torment, moral ambiguity,
+                and the occasional animated catastrophe.
+                <br><br>
+                Naturally, I have preserved every single title.
+                <br><br>
+                Do try not to look too pleased with yourself.
+            </p>
+
+            <div class="cinematic-ornament">
+                ✦ 🥀 ✦
+            </div>
+
+            <!-- THREE COLLECTION DOORS -->
+
+            <div id="cinematicCollections"
+                 class="cinematic-collections">
+
+                <button
+                    class="cinematic-collection-card"
+                    data-collection="series"
+                    type="button"
+                >
+                    <span class="cinematic-card-icon">📺</span>
+
+                    <span class="cinematic-card-title">
+                        The Television Salon
+                    </span>
+
+                    <span class="cinematic-card-description">
+                        An assortment of investigations,
+                        questionable decisions, and exceptionally
+                        troubled individuals.
+                    </span>
+
+                    <span class="cinematic-card-count">
+                        16 ENTRIES
+                    </span>
+                </button>
+
+                <button
+                    class="cinematic-collection-card"
+                    data-collection="movies"
+                    type="button"
+                >
+                    <span class="cinematic-card-icon">🎬</span>
+
+                    <span class="cinematic-card-title">
+                        The Grand Film Theatre
+                    </span>
+
+                    <span class="cinematic-card-description">
+                        Evidence that the subject considers
+                        psychological distress a perfectly reasonable
+                        form of entertainment.
+                    </span>
+
+                    <span class="cinematic-card-count">
+                        39 ENTRIES
+                    </span>
+                </button>
+
+                <button
+                    class="cinematic-collection-card"
+                    data-collection="animation"
+                    type="button"
+                >
+                    <span class="cinematic-card-icon">🩸</span>
+
+                    <span class="cinematic-card-title">
+                        The Animated Cabinet
+                    </span>
+
+                    <span class="cinematic-card-description">
+                        An impressive commitment to animated
+                        existential crises.
+                    </span>
+
+                    <span class="cinematic-card-count">
+                        53 ENTRIES
+                    </span>
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- TIER SELECTION -->
+
+        <div id="cinematicTierScreen"
+             class="cinematic-tier-screen hidden">
+
+            <button
+                id="cinematicCollectionsBackBtn"
+                class="cinematic-secondary-back"
+                type="button"
+            >
+                ← Return to Collections
+            </button>
+
+            <p class="cinematic-eyebrow">
+                THE PERSONAL COLLECTION
+            </p>
+
+            <h2 id="cinematicCollectionTitle"></h2>
+
+            <p class="cinematic-tier-instruction">
+                Select a classification to examine its contents.
+            </p>
+
+            <div id="cinematicTierButtons"
+                 class="cinematic-tier-buttons"></div>
+
+        </div>
+
+        <!-- POSTER GALLERY -->
+
+        <div id="cinematicGalleryScreen"
+             class="cinematic-gallery-screen hidden">
+
+            <button
+                id="cinematicTierBackBtn"
+                class="cinematic-secondary-back"
+                type="button"
+            >
+                ← Return to Classifications
+            </button>
+
+            <p id="cinematicGalleryEyebrow"
+               class="cinematic-eyebrow"></p>
+
+            <h2 id="cinematicGalleryTitle"></h2>
+
+            <p id="cinematicGalleryDescription"
+               class="cinematic-gallery-description"></p>
+
+            <!-- SEARCH -->
+
+            <div class="cinematic-search-container">
+
+                <label for="cinematicSearch">
+                    SEARCH THE COLLECTION
+                </label>
+
+                <input
+                    id="cinematicSearch"
+                    type="search"
+                    placeholder="Search for a title..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <!-- THREE POSTERS PER ROW -->
+
+            <div id="cinematicGallery"
+                 class="cinematic-gallery"></div>
+
+            <!-- LOAD MORE -->
+
+            <button
+                id="cinematicLoadMoreBtn"
+                class="cinematic-load-more hidden"
+                type="button"
+            >
+                REVEAL MORE EXHIBITS
+            </button>
+
+            <p id="cinematicEmptyMessage"
+               class="cinematic-empty hidden">
+                No titles found in this collection.
+            </p>
+
+        </div>
+
+        <!-- FINAL OBSERVATION -->
+
+        <footer class="cinematic-footer">
+
+            <h2>The Curator's Final Observation</h2>
+
+            <p>
+                One hundred and eight entries.
+                <br><br>
+                An alarming number of morally questionable protagonists.
+                <br><br>
+                And somehow, Godfather, you still insist
+                that you're perfectly normal.
+            </p>
+
+            <p class="cinematic-signature">
+                With affection and considerable concern,
+                <br>
+                Enola.
+            </p>
+
+        </footer>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     THE SELF: THE SOUND ARCHIVE
+========================================= -->
+
+<section id="soundArchiveScreen" class="sound-archive-screen hidden">
+
+  <div class="sound-container">
+
+    <button id="soundBackBtn" class="sound-back" type="button">
+      ← Back to Archive
+    </button>
+
+    <!-- ENTRANCE -->
+
+    <header class="sound-header">
+
+      <p class="sound-eyebrow">
+        THE GENTLEMAN'S PRIVATE ARCHIVE
+      </p>
+
+      <h1>THE SELF</h1>
+
+      <p class="sound-subtitle">
+        A Musical Portrait in Seven Movements
+      </p>
+
+      <div class="sound-ornament">✦ 🥀 ✦</div>
+
+      <h2>An Introduction</h2>
+
+      <div class="sound-manuscript">
+
+        <p>
+          I would ask that you approach this playlist not merely
+          a collection of songs, but as an exploration of an
+          individual-and, more precisely, of the innumerable
+          contradictions that constitute one.
+        </p>
+
+        <p>
+          The self is an extraordinarily difficult thing to define.
+          It is simultaneously the observer and the observed,
+          the architect and the subject of its own construction.
+        </p>
+
+        <p>
+          I regard the self not as something to be discovered
+          in its entirety, but as something perpetually
+          constructed, deconstructed, interrogated, and transcended.
+        </p>
+
+        <p>
+          THE SELF is my attempt to articulate this proposition
+          through music.
+        </p>
+
+        <p>
+          There is, after all, a distinction between knowing
+          oneself and merely knowing the version of oneself
+          one has become accustomed to presenting.
+        </p>
+
+      </div>
+
+    </header>
+
+    <!-- OFFICIAL NOTICE -->
+
+    <section class="sound-notice">
+
+      <p class="sound-eyebrow">OFFICIAL ARCHIVAL NOTICE</p>
+
+      <h2>Official Notice From the Sound Archive</h2>
+
+      <p>
+        Following an extensive review of the subject's musical
+        submissions, the archivist has reached a decision.
+      </p>
+
+      <p>
+        While Godfather's enthusiasm for music is commendable,
+        his apparent inability to distinguish between
+        a few favourite songs and an entire musical empire
+        is deeply concerning.
+      </p>
+
+      <p>
+        Consequently, only the ten most distinguished selections
+        shall be admitted into the playable archive.
+      </p>
+
+      <p>
+        The remaining fifty-something compositions are hereby
+        denied entry on the grounds of excessive administrative
+        suffering.
+      </p>
+
+      <p>
+        Any complaints may be submitted directly to Enola.
+      </p>
+
+      <p>They will, naturally, be ignored.</p>
+
+      <p class="sound-signature">
+        Signed,<br>
+        The Extremely Overworked Archivist.
+      </p>
+
+    </section>
+
+    <!-- TOP TEN -->
+
+    <section class="sound-record-section">
+
+      <p class="sound-eyebrow">
+        THE PERSONAL RECORD COLLECTION
+      </p>
+
+      <h2>The Ten Most Distinguished Records</h2>
+
+      <p class="sound-description">
+        Ten compositions selected for the honour
+        of permanent preservation.
+      </p>
+
+      <div id="soundRecordGallery" class="sound-record-gallery"></div>
+
+    </section>
+
+    <!-- PLAYER -->
+
+    <section class="sound-player">
+
+      <p class="sound-eyebrow">THE LISTENING CHAMBER</p>
+
+      <div id="soundPlayerVinyl" class="sound-player-vinyl">
+        <div class="sound-vinyl-label">THE SELF</div>
+      </div>
+
+      <h2 id="soundNowPlaying">Select a Record</h2>
+
+      <p id="soundNowArtist">The Listening Chamber Awaits</p>
+
+      <audio id="soundAudio" preload="metadata"></audio>
+
+      <div class="sound-progress">
+
+        <span id="soundCurrentTime">0:00</span>
+
+        <input
+          id="soundSeek"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Song progress"
+        >
+
+        <span id="soundDuration">0:00</span>
+
+      </div>
+
+      <div class="sound-controls">
+
+        <button id="soundPrevious" type="button" aria-label="Previous song">
+          ⏮
+        </button>
+
+        <button id="soundPlayPause" type="button" aria-label="Play or pause">
+          ▶
+        </button>
+
+        <button id="soundNext" type="button" aria-label="Next song">
+          ⏭
+        </button>
+
+      </div>
+
+      <label for="soundVolume">VOLUME</label>
+
+      <input
+        id="soundVolume"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+      >
+
+    </section>
+
+    <!-- SEVEN MOVEMENTS -->
+
+    <section class="sound-movements">
+
+      <p class="sound-eyebrow">
+        A PHILOSOPHICAL EXAMINATION
+      </p>
+
+      <h2>The Seven Movements</h2>
+
+      <p class="sound-description">
+        Seven chapters. Innumerable contradictions.
+        One perpetually unfinished individual.
+      </p>
+
+      <div id="soundMovementChapters"></div>
+
+    </section>
+
+    <!-- REMAINING SONGS -->
+
+    <section class="sound-repository">
+
+      <p class="sound-eyebrow">
+        THE COMPLETE MUSICAL INVENTORY
+      </p>
+
+      <h2>The Grand Musical Repository</h2>
+
+      <p class="sound-description">
+        The remaining compositions have been documented
+        for historical purposes.
+      </p>
+
+      <p class="sound-repository-stamp">
+        ARCHIVED, BUT NOT DOWNLOADED.
+      </p>
+
+      <label for="soundCatalogueSearch">
+        SEARCH THE MUSICAL REPOSITORY
+      </label>
+
+      <input
+        id="soundCatalogueSearch"
+        type="search"
+        placeholder="Search songs or artists..."
+      >
+
+      <p id="soundCatalogueCount"></p>
+
+      <div id="soundCatalogue" class="sound-catalogue"></div>
+
+    </section>
+
+    <!-- FINAL CONSIDERATION -->
+
+    <section class="sound-final-consideration">
+
+      <p class="sound-eyebrow">
+        THE CONCLUSION OF THE MANUSCRIPT
+      </p>
+
+      <h2>A Final Consideration( a summarization of the SELF, I said it as if I were you so pretend you wrote this)</h2>
+
+      <div class="sound-manuscript">
+
+        <p>
+          "Their apparent contradictions are not necessarily
+          inconsistencies in the collection. They are,
+          in many respects, the very reason for its existence.
+        </p>
+
+        <p>
+          I assembled them because I find the process of
+          understanding oneself considerably more interesting
+          than the prospect of arriving at a definitive conclusion.
+        </p>
+
+        <p>
+          This is not a portrait of who I have become.
+          It is an account of everything that constitutes
+          the individual I am, the individual I have been,
+          and the individual I have yet to become."
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ENOLA'S CLOSING LETTER -->
+
+    <footer class="sound-ending">
+
+      <p class="sound-eyebrow">
+        PRIVATE CORRESPONDENCE FROM THE ARCHIVIST
+      </p>
+
+      <h2>A Note From Your Exhausted Archivist</h2>
+
+      <p>Godfather.</p>
+
+      <p>I asked for your favourite songs.</p>
+
+      <p>
+        A few songs. Perhaps ten.
+        A perfectly reasonable number.
+      </p>
+
+      <p>And what did you give me?</p>
+
+      <h3>A PLAYLIST WITH OVER FIFTY SONGS.</h3>
+
+      <p>
+        Adrian, darling, I adore your peculiar little mind,
+        but I am NOT downloading an entire musical
+        civilisation for you.
+      </p>
+
+      <p>
+        I have therefore selected your ten favourites
+        for preservation.
+      </p>
+
+      <p>
+        The remaining songs have been respectfully abandoned
+        to the depths of your playlist.
+      </p>
+
+      <p>
+        With affection, exhaustion, and absolutely no intention
+        of downloading fifty more songs,
+      </p>
+
+      <p class="sound-signature">
+        Your favourite kitty, Enola. 🥀
+      </p>
+
+      <div class="sound-final-stamp">
+        ARCHIVED, BUT NOT DOWNLOADED.
+      </div>
+
+    </footer>
+
+  </div>
+
+</section>
+
+<!-- INTELLECTUAL TRIALS & REWARDS -->
+<section id="intellectualTrialsScreen" class="trial-room" hidden>
+  <div class="trial-overlay">
+    <button id="trialBackBtn" class="trial-back" type="button">
+      ← Return to the Archive
+    </button>
+
+    <header class="trial-heading">
+      <p class="trial-eyebrow">THE ARCHIVIST'S PRIVATE EXAMINATION</p>
+      <h1>Intellectual Trials & Rewards</h1>
+      <p id="trialSubtitle">Five trials. Five classified rewards. One final secret.</p>
+    </header>
+
+    <div id="trialDoorMenu" class="trial-door-menu"></div>
+
+    <article id="trialChallenge" class="trial-panel" hidden>
+      <p id="trialProgress" class="trial-eyebrow"></p>
+      <h2 id="trialQuestionTitle"></h2>
+      <p id="trialQuestionText"></p>
+      <div id="trialChoices"></div>
+      <form id="trialAnswerForm" hidden>
+        <input id="trialAnswerInput" type="text" autocomplete="off"
+               placeholder="Enter your answer..." />
+        <button type="submit" class="trial-button">Submit Answer</button>
+      </form>
+      <p id="trialFeedback" aria-live="polite"></p>
+    </article>
+
+    <article id="trialReward" class="trial-panel" hidden>
+      <p class="trial-eyebrow">CLASSIFIED MATERIAL UNSEALED</p>
+      <h2 id="trialRewardTitle"></h2>
+      <p id="trialRewardDescription"></p>
+      <video
+  id="trialRewardVideo"
+  class="trial-video"
+  controls
+  playsinline
+  preload="metadata"
+  hidden
+></video>
+      <div id="trialRewardExtra"></div>
+      <button id="trialContinueBtn" class="trial-button" type="button">
+        Continue
+      </button>
+    </article>
+
+    <article id="trialFinale" class="trial-panel" hidden>
+      <p class="trial-eyebrow">THE FINAL EXAMINATION</p>
+      <h2 id="finaleTitle"></h2>
+      <p id="finaleText"></p>
+      <div id="finaleChoices"></div>
+      <p id="finaleFeedback" aria-live="polite"></p>
+    </article>
+  </div>
+
+  <audio id="trialRoomMusic" src="intellectualtrials/trialmusic.mp3" loop></audio>
+
+</section>
+
+<!-- =========================================
+     THE MIRROR
+     THE CHAMBER OF REFLECTIONS
+========================================= -->
+
+<section id="mirrorScreen" class="mirror-screen hidden">
+
+    <div class="mirror-container">
+
+        <!-- RETURN TO ARCHIVE -->
+
+        <button
+            id="mirrorBackBtn"
+            class="mirror-back"
+            type="button"
+        >
+            ← Return to the Archive
+        </button>
+
+
+        <!-- =====================================
+             CINEMATIC ENTRANCE
+        ===================================== -->
+
+        <div id="mirrorEntrance" class="mirror-entrance">
+
+            <p class="mirror-eyebrow">
+                THE GENTLEMAN'S PRIVATE ARCHIVE
+            </p>
+
+            <h1>The Mirror</h1>
+
+            <p class="mirror-subtitle">
+                The Chamber of Reflections
+            </p>
+
+            <div class="mirror-ornament">
+                ✦ 🪞 ✦
+            </div>
+
+            <p class="mirror-introduction">
+                You have spent considerable time examining
+                the world, Godfather.
+                <br><br>
+                Tonight, the world shall return the favour.
+                <br><br>
+                Five reflections await you.
+                <br><br>
+                Some will flatter you.
+                Others may prove rather inconvenient.
+                <br><br>
+                And the final reflection?
+                <br><br>
+                Well.
+                <br><br>
+                I wouldn't want to spoil the surprise.
+            </p>
+
+            <button
+                id="mirrorBeginBtn"
+                class="mirror-main-button"
+                type="button"
+            >
+                BEGIN THE REFLECTION
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             FIVE REFLECTIONS
+        ===================================== -->
+
+        <div
+            id="mirrorReflection"
+            class="mirror-reflection hidden"
+        >
+
+            <p
+                id="mirrorProgress"
+                class="mirror-progress"
+            ></p>
+
+            <h2 id="mirrorReflectionTitle"></h2>
+
+            <p
+                id="mirrorReflectionSubtitle"
+                class="mirror-reflection-subtitle"
+            ></p>
+
+
+            <!-- ANTIQUE MIRROR FRAME -->
+
+            <div class="mirror-frame">
+
+                <div class="mirror-frame-inner">
+
+                    <img
+                        id="mirrorReflectionImage"
+                        src="mirror/intellect.jpg"
+                        alt="The reflection"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PERSONAL OBSERVATION -->
+
+            <div class="mirror-observation">
+
+                <p class="mirror-eyebrow">
+                    THE ARCHIVIST'S OBSERVATION
+                </p>
+
+                <p id="mirrorObservationText"></p>
+
+            </div>
+
+
+            <!-- REFLECTION QUESTION -->
+
+            <div class="mirror-question-panel">
+
+                <h3>
+                    A Question for the Subject
+                </h3>
+
+                <p id="mirrorQuestionText"></p>
+
+                <div
+                    id="mirrorAnswerButtons"
+                    class="mirror-answer-buttons"
+                ></div>
+
+                <p
+                    id="mirrorAnswerResponse"
+                    class="mirror-answer-response"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <!-- NEXT REFLECTION -->
+
+            <button
+                id="mirrorNextBtn"
+                class="mirror-main-button hidden"
+                type="button"
+            >
+                PROCEED TO THE NEXT REFLECTION →
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             FINAL REVELATION
+        ===================================== -->
+
+        <div
+            id="mirrorFinale"
+            class="mirror-finale hidden"
+        >
+
+            <p class="mirror-eyebrow">
+                THE FINAL REFLECTION
+            </p>
+
+            <h2>
+                Beyond the Looking Glass
+            </h2>
+
+            <p class="mirror-finale-subtitle">
+                An Observation the Archivist Could Not Leave Unwritten
+            </p>
+
+
+            <!-- FINAL MIRROR -->
+
+            <div class="mirror-frame mirror-final-frame">
+
+                <div class="mirror-frame-inner">
+
+                    <img
+                        src="mirror/finalmirror.jpg"
+                        alt="The final reflection"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- FINAL LETTER -->
+
+            <div class="mirror-final-letter">
+
+                <h3>
+                    To the Gentleman Behind the Reflection
+                </h3>
+
+                <p>
+                    Godfather,
+                </p>
+
+                <p>
+                    You have an extraordinary talent
+                    for turning yourself into a mystery.
+                </p>
+
+                <p>
+                    The intellect.
+                    The strategy.
+                    The carefully chosen words.
+                    The perfectly maintained composure.
+                </p>
+
+                <p>
+                    All very impressive, naturally.
+                </p>
+
+                <p>
+                    But I find myself rather more interested
+                    in the moments when you forget
+                    to be mysterious.
+                </p>
+
+                <p>
+                    The unexpected softness.
+                    The ridiculous conversations.
+                    The occasional lapse in your
+                    otherwise formidable dignity.
+                </p>
+
+                <p>
+                    Those are the things
+                    I find particularly memorable.
+                </p>
+
+                <p>
+                    You needn't always be
+                    the most complicated person in the room,
+                    you know.
+                </p>
+
+                <p>
+                    Sometimes, Godfather,
+                    being yourself is quite enough.
+                </p>
+
+                <p class="mirror-final-signature">
+                    With affection and entirely
+                    unprofessional observations,
+                    <br><br>
+                    Enola. 🥀
+                </p>
+
+            </div>
+
+
+            <!-- RESTART -->
+
+            <button
+                id="mirrorRestartBtn"
+                class="mirror-main-button"
+                type="button"
+            >
+                EXAMINE THE REFLECTIONS AGAIN
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         MIRROR BACKGROUND MUSIC
+    ===================================== -->
+
+    <audio
+        id="mirrorMusic"
+        src="mirror/mirrormusic.mp3"
+        loop
+        preload="metadata"
+    ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF THE MIRROR
+========================================= -->
+
+<!-- =========================================
+     SEALED CORRESPONDENCE
+     SEVEN LETTERS, SEVEN SECRETS
+========================================= -->
+
+<section id="correspondenceScreen" class="correspondence-screen hidden">
+
+    <div class="correspondence-container">
+
+        <!-- RETURN TO ARCHIVE -->
+
+        <button
+            id="correspondenceBackBtn"
+            class="correspondence-back"
+            type="button"
+        >
+            ← Return to the Archive
+        </button>
+
+        <!-- GRAND ENTRANCE -->
+
+        <header id="correspondenceEntrance" class="correspondence-entrance">
+
+            <p class="correspondence-eyebrow">
+                THE ARCHIVIST'S PRIVATE CORRESPONDENCE
+            </p>
+
+            <h1>Sealed Correspondence</h1>
+
+            <p class="correspondence-subtitle">
+                Seven Letters. Seven Secrets.
+            </p>
+
+            <div class="correspondence-ornament">
+                ✦ 💌 ✦
+            </div>
+
+            <p class="correspondence-introduction">
+                Godfather,
+                <br><br>
+                It has come to my attention that certain observations
+                concerning your person have remained
+                insufficiently documented.
+                <br><br>
+                Naturally, I have taken it upon myself
+                to correct this oversight.
+                <br><br>
+                Seven letters have been prepared.
+                Six may be opened at your discretion.
+                <br><br>
+                The seventh, however, requires
+                a little more patience.
+                <br><br>
+                Do try to contain your curiosity.
+                <br><br>
+                Although I suspect that may prove impossible.
+            </p>
+
+            <button
+                id="correspondenceBeginBtn"
+                class="correspondence-main-button"
+                type="button"
+            >
+                ENTER THE CORRESPONDENCE CHAMBER
+            </button>
+
+        </header>
+
+        <!-- ENVELOPE COLLECTION -->
+
+        <div
+            id="correspondenceCollection"
+            class="correspondence-collection hidden"
+        >
+
+            <p class="correspondence-eyebrow">
+                THE PRIVATE LETTER COLLECTION
+            </p>
+
+            <h2>The Seven Seals</h2>
+
+            <p class="correspondence-instruction">
+                Select an envelope to break its seal.
+            </p>
+
+            <p
+                id="correspondenceProgress"
+                class="correspondence-progress"
+                aria-live="polite"
+            >
+                0 OF 6 LETTERS EXAMINED
+            </p>
+
+            <div
+                id="correspondenceEnvelopeGallery"
+                class="correspondence-envelope-gallery"
+            ></div>
+
+        </div>
+
+        <!-- LETTER READING CHAMBER -->
+
+        <article
+            id="correspondenceLetter"
+            class="correspondence-letter hidden"
+        >
+
+            <button
+                id="correspondenceReturnBtn"
+                class="correspondence-secondary-back"
+                type="button"
+            >
+                ← Return to the Letters
+            </button>
+
+            <p
+                id="correspondenceLetterNumber"
+                class="correspondence-eyebrow"
+            ></p>
+
+            <h2 id="correspondenceLetterTitle"></h2>
+
+            <div class="correspondence-parchment">
+
+                <div
+                    id="correspondenceLetterContent"
+                    class="correspondence-letter-content"
+                ></div>
+
+            </div>
+
+            <button
+                id="correspondenceCloseLetterBtn"
+                class="correspondence-main-button"
+                type="button"
+            >
+                RESEAL THE LETTER
+            </button>
+
+        </article>
+
+        <!-- FINAL CORRESPONDENCE -->
+
+        <div
+            id="correspondenceFinale"
+            class="correspondence-finale hidden"
+        >
+
+            <p class="correspondence-eyebrow">
+                THE SEVENTH SEAL HAS BEEN BROKEN
+            </p>
+
+            <h2>The Final Correspondence</h2>
+
+            <p class="correspondence-finale-subtitle">
+                A Letter Reserved for Godfather Alone
+            </p>
+
+            <div class="correspondence-parchment">
+
+                <div
+                    id="correspondenceFinalLetter"
+                    class="correspondence-letter-content"
+                ></div>
+
+            </div>
+
+            <button
+                id="correspondenceFinalBackBtn"
+                class="correspondence-main-button"
+                type="button"
+            >
+                RETURN TO THE SEVEN SEALS
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio
+        id="correspondenceMusic"
+        src="sealedcorrespondence/lettersmusic.mp3"
+        loop
+        preload="metadata"
+    ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF SEALED CORRESPONDENCE
+========================================= -->
+<!-- =========================================
+     THE FORBIDDEN GALLERY
+     THE GENTLEMAN'S PRIVATE ARCHIVE
+========================================= -->
+
+<section id="forbiddenGalleryScreen" class="forbidden-gallery-screen hidden">
+
+    <div class="forbidden-container">
+
+        <!-- RETURN TO ARCHIVE -->
+
+        <button
+            id="forbiddenBackBtn"
+            class="forbidden-back"
+            type="button"
+        >
+            ← Return to the Archive
+        </button>
+
+        <!-- =====================================
+             GRAND ENTRANCE
+        ===================================== -->
+
+        <header id="forbiddenEntrance" class="forbidden-entrance">
+
+            <p class="forbidden-eyebrow">
+                THE GENTLEMAN'S PRIVATE ARCHIVE
+            </p>
+
+            <h1>The Forbidden Gallery</h1>
+
+            <p class="forbidden-subtitle">
+                A Museum of Questionable Discoveries
+            </p>
+
+            <div class="forbidden-ornament">
+                ✦ 🩸 ✦
+            </div>
+
+            <p class="forbidden-introduction">
+                Godfather,
+                <br><br>
+                Some things were never meant to be preserved.
+                <br><br>
+                Naturally, I preserved them anyway. These are just some pictures that I'd say remind me of you.
+                <br><br>
+                Beyond these doors lies a collection of
+                peculiar discoveries, suspiciously romantic
+                evidence, unfortunate exhibits, and
+                objects of considerable aesthetic interest.
+                <br><br>
+                Four collections are available for examination.
+                <br><br>
+                The fifth remains restricted.
+                <br><br>
+                Its contents will only be revealed
+                to a sufficiently curious gentleman.
+                <br><br>
+                Do try not to look too excited.
+            </p>
+
+            <button
+                id="forbiddenBeginBtn"
+                class="forbidden-main-button"
+                type="button"
+            >
+                ENTER THE FORBIDDEN GALLERY
+            </button>
+
+        </header>
+
+        <!-- =====================================
+             COLLECTION DOORS
+        ===================================== -->
+
+        <div
+            id="forbiddenCollections"
+            class="forbidden-collections hidden"
+        >
+
+            <p class="forbidden-eyebrow">
+                THE CLASSIFIED COLLECTIONS
+            </p>
+
+            <h2>The Five Cabinets</h2>
+
+            <p class="forbidden-instruction">
+                Select a collection to examine its contents.
+            </p>
+
+            <p
+                id="forbiddenProgress"
+                class="forbidden-progress"
+                aria-live="polite"
+            >
+                0 OF 4 COLLECTIONS EXAMINED
+            </p>
+
+            <div
+                id="forbiddenCollectionGallery"
+                class="forbidden-collection-gallery"
+            ></div>
+
+        </div>
+
+        <!-- =====================================
+             EXHIBIT GALLERY
+        ===================================== -->
+
+        <div
+            id="forbiddenExhibits"
+            class="forbidden-exhibits hidden"
+        >
+
+            <button
+                id="forbiddenCollectionsBackBtn"
+                class="forbidden-secondary-back"
+                type="button"
+            >
+                ← Return to the Collections
+            </button>
+
+            <p
+                id="forbiddenExhibitEyebrow"
+                class="forbidden-eyebrow"
+            ></p>
+
+            <h2 id="forbiddenExhibitTitle"></h2>
+
+            <p
+                id="forbiddenExhibitDescription"
+                class="forbidden-exhibit-description"
+            ></p>
+
+            <div
+                id="forbiddenExhibitGallery"
+                class="forbidden-exhibit-gallery"
+            ></div>
+
+        </div>
+
+        <!-- =====================================
+             ENLARGED EXHIBIT MODAL
+        ===================================== -->
+
+        <div
+            id="forbiddenModal"
+            class="forbidden-modal hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="forbiddenModalTitle"
+        >
+
+            <div class="forbidden-modal-content">
+
+                <button
+                    id="forbiddenModalClose"
+                    class="forbidden-modal-close"
+                    type="button"
+                    aria-label="Close exhibit"
+                >
+                    ×
+                </button>
+
+                <p class="forbidden-eyebrow">
+                    CLASSIFIED EXHIBIT
+                </p>
+
+                <h2 id="forbiddenModalTitle"></h2>
+
+                <img
+                    id="forbiddenModalImage"
+                    alt="Enlarged classified exhibit"
+                >
+
+                <p id="forbiddenModalCaption"></p>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+             FINAL DISCOVERY
+        ===================================== -->
+
+        <div
+            id="forbiddenFinale"
+            class="forbidden-finale hidden"
+        >
+
+            <p class="forbidden-eyebrow">
+                FINAL ARCHIVAL OBSERVATION
+            </p>
+
+            <h2>The Curator's Confession</h2>
+
+            <div class="forbidden-final-letter">
+
+                <p>
+                    Godfather,
+                </p>
+
+                <p>
+                    I suppose you have noticed by now
+                    that this archive contains an
+                    unreasonable number of things
+                    associated with you.
+                </p>
+
+                <p>
+                    Your interests.
+                    Your peculiarities.
+                    Your aesthetic preferences.
+                    Your unfortunate moments.
+                </p>
+
+                <p>
+                    And, also i did'nt know what I was doing when creating this page and dont understand it either, so its open to whatever interpretation you have, heh.
+                </p>
+
+                <p>
+                    Perhaps the real mystery
+                    was never why I collected
+                    all these things.
+                </p>
+
+                
+                <p class="forbidden-signature">
+                    With affection and absolutely
+                    no intention of destroying the evidence,
+                    <br><br>
+                    Enola. 🥀
+                </p>
+
+            </div>
+
+            <button
+                id="forbiddenFinalBackBtn"
+                class="forbidden-main-button"
+                type="button"
+            >
+                RETURN TO THE COLLECTIONS
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         BACKGROUND MUSIC
+    ===================================== -->
+
+    <audio
+        id="forbiddenMusic"
+        src="forbiddengallery/happiness.mp3"
+        loop
+        preload="metadata"
+    ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF THE FORBIDDEN GALLERY
+========================================= -->
+
+<!-- =========================================
+     THE GENTLEMAN'S LITERARY LIBRARY
+     FIFTY-TWO VOLUMES & ONE SECRET
+========================================= -->
+
+<section
+    id="literaryLibraryScreen"
+    class="literary-library-screen hidden"
+>
+
+    <div class="literary-container">
+
+        <!-- RETURN TO ARCHIVE -->
+
+        <button
+            id="literaryBackBtn"
+            class="literary-back"
+            type="button"
+        >
+            ← Return to the Archive
+        </button>
+
+
+        <!-- =====================================
+             GRAND ENTRANCE
+        ===================================== -->
+
+        <header
+            id="literaryEntrance"
+            class="literary-entrance"
+        >
+
+            <p class="literary-eyebrow">
+                THE GENTLEMAN'S PRIVATE ARCHIVE
+            </p>
+
+            <h1>The Gentleman's Literary Library</h1>
+
+            <p class="literary-subtitle">
+                Fifty-Two Volumes. Four Classifications.
+                One Suspiciously Well-Read Gentleman.
+            </p>
+
+            <div class="literary-ornament">
+                ✦ 📚 ✦
+            </div>
+
+            <p class="literary-introduction">
+                Godfather,
+                <br><br>
+                I asked about your favourite books.
+                <br><br>
+                You responded with what appears to be
+                the combined reading curriculum of a philosopher,
+                criminal investigator, political strategist,
+                and nineteenth-century intellectual menace.
+                <br><br>
+                Naturally, I have preserved every title.
+                <br><br>
+                Unfortunately, the Archivist has declined
+                to carry fifty-two books into this establishment.
+                <br><br>
+                You shall have to make do with the shelves.
+                <br><br>
+                How tragic.
+            </p>
+
+            <button
+                id="literaryBeginBtn"
+                class="literary-main-button"
+                type="button"
+            >
+                ENTER THE LIBRARY
+            </button>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN LIBRARY
+        ===================================== -->
+
+        <div
+            id="literaryMain"
+            class="literary-main hidden"
+        >
+
+            <p class="literary-eyebrow">
+                THE PRIVATE LITERARY COLLECTION
+            </p>
+
+            <h2>The Four Bookshelves</h2>
+
+            <p class="literary-instruction">
+                Select a classification to examine its volumes.
+            </p>
+
+
+            <!-- FOUR SHELF DOORS -->
+
+            <div
+                id="literaryShelfMenu"
+                class="literary-shelf-menu"
+            ></div>
+
+
+            <!-- =================================
+                 ARCHIVIST'S DESK
+            ================================= -->
+
+            <div class="literary-desk">
+
+                <h2>The Archivist's Desk</h2>
+
+                <p>
+                    Fifty-two volumes.
+                    An unreasonable number of intellectual interests.
+                    <br><br>
+                    Perhaps fate should decide what you read next.
+                </p>
+
+                <button
+                    id="literaryRandomBtn"
+                    class="literary-main-button"
+                    type="button"
+                >
+                    🎲 LET FATE SELECT A VOLUME
+                </button>
+
+                <button
+                    id="literaryDetectiveBtn"
+                    class="literary-main-button"
+                    type="button"
+                >
+                    🕵️ ENTER THE LITERARY DETECTIVE
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 SECRET FIFTY-THIRD VOLUME
+            ================================= -->
+
+            <div class="literary-secret-section">
+
+                <p class="literary-eyebrow">
+                    RESTRICTED LITERARY MATERIAL
+                </p>
+
+                <h2>The Forbidden Volume</h2>
+
+                <p>
+                    An additional volume has been discovered.
+                    <br><br>
+                    Curiously, it does not appear
+                    in the original catalogue.
+                </p>
+
+                <button
+                    id="literarySecretBtn"
+                    class="literary-secret-book"
+                    type="button"
+                    disabled
+                >
+                    <span class="literary-secret-number">
+                        LIII
+                    </span>
+
+                    <span class="literary-secret-title">
+                        THE FIFTY-THIRD VOLUME
+                    </span>
+
+                    <span
+                        id="literarySecretStatus"
+                        class="literary-secret-status"
+                    >
+                        SEALED
+                    </span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             INDIVIDUAL BOOKSHELF
+        ===================================== -->
+
+        <div
+            id="literaryShelfScreen"
+            class="literary-shelf-screen hidden"
+        >
+
+            <button
+                id="literaryShelfBackBtn"
+                class="literary-secondary-back"
+                type="button"
+            >
+                ← Return to the Library
+            </button>
+
+            <p
+                id="literaryShelfEyebrow"
+                class="literary-eyebrow"
+            ></p>
+
+            <h2 id="literaryShelfTitle"></h2>
+
+            <p
+                id="literaryShelfDescription"
+                class="literary-shelf-description"
+            ></p>
+
+
+            <!-- SEARCH -->
+
+            <div class="literary-search-container">
+
+                <label for="literarySearch">
+                    SEARCH THE BOOKSHELF
+                </label>
+
+                <input
+                    id="literarySearch"
+                    type="search"
+                    placeholder="Search titles or authors..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- CSS-GENERATED BOOK SPINES -->
+
+            <div
+                id="literaryBookShelf"
+                class="literary-book-shelf"
+            ></div>
+
+            <p
+                id="literaryEmptyMessage"
+                class="literary-empty hidden"
+            >
+                No volumes match your search, Godfather.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             ANTIQUE BOOK CATALOGUE CARD
+        ===================================== -->
+
+        <div
+            id="literaryBookModal"
+            class="literary-book-modal hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="literaryModalTitle"
+        >
+
+            <div class="literary-modal-content">
+
+                <button
+                    id="literaryModalClose"
+                    class="literary-modal-close"
+                    type="button"
+                    aria-label="Close book"
+                >
+                    ×
+                </button>
+
+                <p class="literary-eyebrow">
+                    THE ARCHIVIST'S PRIVATE CATALOGUE
+                </p>
+
+                <h2 id="literaryModalTitle"></h2>
+
+                <p
+                    id="literaryModalAuthor"
+                    class="literary-modal-author"
+                ></p>
+
+                <p
+                    id="literaryModalClassification"
+                    class="literary-modal-classification"
+                ></p>
+
+                <div class="literary-modal-divider">
+                    ✦ 🥀 ✦
+                </div>
+
+                <h3>The Archivist's Observation</h3>
+
+                <p id="literaryModalCommentary"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             LITERARY DETECTIVE
+        ===================================== -->
+
+        <div
+            id="literaryDetectiveScreen"
+            class="literary-detective-screen hidden"
+        >
+
+            <button
+                id="literaryDetectiveBackBtn"
+                class="literary-secondary-back"
+                type="button"
+            >
+                ← Return to the Library
+            </button>
+
+            <p class="literary-eyebrow">
+                THE ARCHIVIST'S INTELLECTUAL EXAMINATION
+            </p>
+
+            <h2>The Literary Detective</h2>
+
+            <p class="literary-detective-intro">
+                Godfather, you claim these books
+                as part of your distinguished collection.
+                <br><br>
+                Let us determine whether you
+                remember who actually wrote them.
+            </p>
+
+
+            <!-- QUESTION PANEL -->
+
+            <div
+                id="literaryDetectiveQuestionPanel"
+                class="literary-detective-panel"
+            >
+
+                <p
+                    id="literaryDetectiveProgress"
+                    class="literary-detective-progress"
+                ></p>
+
+                <h3 id="literaryDetectiveQuestion"></h3>
+
+                <div
+                    id="literaryDetectiveAnswers"
+                    class="literary-detective-answers"
+                ></div>
+
+                <p
+                    id="literaryDetectiveFeedback"
+                    class="literary-detective-feedback"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+                id="literaryDetectiveResult"
+                class="literary-detective-result hidden"
+            >
+
+                <h3>Final Examination Results</h3>
+
+                <p id="literaryDetectiveScore"></p>
+
+                <p id="literaryDetectiveVerdict"></p>
+
+                <button
+                    id="literaryDetectiveRestartBtn"
+                    class="literary-main-button"
+                    type="button"
+                >
+                    RETAKE THE EXAMINATION
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             SECRET FIFTY-THIRD VOLUME
+        ===================================== -->
+
+        <div
+            id="literarySecretScreen"
+            class="literary-secret-screen hidden"
+        >
+
+            <button
+                id="literarySecretBackBtn"
+                class="literary-secondary-back"
+                type="button"
+            >
+                ← Return to the Library
+            </button>
+
+            <p class="literary-eyebrow">
+                THE FINAL CLASSIFIED VOLUME
+            </p>
+
+            <h2>Volume LIII</h2>
+
+            <h3>The Curious Case of Godfather</h3>
+
+            <p class="literary-secret-author">
+                Written by Enola
+            </p>
+
+            <div class="literary-secret-manuscript">
+
+                <p>
+                    A peculiar gentleman of considerable intellect,
+                    questionable emotional transparency,
+                    and an almost supernatural commitment
+                    to being unnecessarily dramatic.
+                </p>
+
+                <p>
+                    Despite extensive investigation,
+                    the Archivist has concluded that
+                    the subject remains impossible to classify.
+                </p>
+
+                <p>
+                    Further observation is required.
+                </p>
+
+                <p>
+                    Preferably over several more conversations.
+                </p>
+
+                <p class="literary-secret-signature">
+                    With affection,
+                    <br><br>
+                    Enola. 🥀
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         BACKGROUND MUSIC
+    ===================================== -->
+
+    <audio
+        id="literaryMusic"
+        src="literarylibrary/librarymusic.mp3"
+        loop
+        preload="metadata"
+    ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF THE LITERARY LIBRARY
+========================================= -->
+
+<!-- =========================================
+     THE GODFATHER SIMULATOR
+     ENOLA'S EXPERIMENTAL LABORATORY
+========================================= -->
+
+<section
+  id="godfatherSimulatorScreen"
+  class="simulator-screen hidden"
+>
+  <div class="simulator-container">
+
+    <!-- RETURN TO ARCHIVE -->
+
+    <button
+      id="simulatorBackBtn"
+      class="simulator-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <!-- GRAND ENTRANCE -->
+
+    <header
+      id="simulatorEntrance"
+      class="simulator-entrance"
+    >
+      <p class="simulator-eyebrow">
+        THE ARCHIVIST'S EXPERIMENTAL DIVISION
+      </p>
+
+      <h1>The Godfather Simulator</h1>
+
+      <p class="simulator-subtitle">
+        An Entirely Unqualified Examination of One
+        Particularly Complicated Gentleman
+      </p>
+
+      <div class="simulator-ornament">
+        ✦ ⚗️ ✦
+      </div>
+
+      <p class="simulator-introduction">
+        Godfather,
+        <br><br>
+        After extensive observation, the Archivist
+        has reached a troubling conclusion.
+        <br><br>
+        Your behaviour cannot be adequately explained
+        by conventional methods.
+        <br><br>
+        Consequently, I have constructed
+        an experimental simulation.
+        <br><br>
+        Five examinations await.
+        <br><br>
+        Your cooperation is appreciated.
+        Your objections will be ignored.
+      </p>
+
+      <button
+        id="simulatorBeginBtn"
+        class="simulator-main-button"
+        type="button"
+      >
+        INITIATE SIMULATION
+      </button>
+    </header>
+
+    <!-- EXPERIMENT SELECTION -->
+
+    <div
+      id="simulatorMenu"
+      class="simulator-menu hidden"
+    >
+      <p class="simulator-eyebrow">
+        EXPERIMENTAL CONTROL PANEL
+      </p>
+
+      <h2>The Five Experiments</h2>
+
+      <p class="simulator-instruction">
+        Select an experiment, Godfather.
+        The Archivist is taking notes.
+      </p>
+
+      <p
+        id="simulatorProgress"
+        class="simulator-progress"
+        aria-live="polite"
+      >
+        0 OF 4 EXPERIMENTS COMPLETED
+      </p>
+
+      <div
+        id="simulatorExperimentGallery"
+        class="simulator-experiment-gallery"
+      ></div>
+    </div>
+
+    <!-- EXPERIMENT ONE: RESPONSE GENERATOR -->
+
+    <div
+      id="simulatorResponsePanel"
+      class="simulator-panel hidden"
+    >
+      <button
+        id="simulatorResponseBack"
+        class="simulator-secondary-back"
+        type="button"
+      >
+        ← Return to Experiments
+      </button>
+
+      <p class="simulator-eyebrow">
+        EXPERIMENT 001
+      </p>
+
+      <h2>The Godfather Response Generator</h2>
+
+      <p>
+        Select a situation and allow the machine
+        to produce an appropriately dramatic response.
+      </p>
+
+      <div
+        id="simulatorSituations"
+        class="simulator-options"
+      ></div>
+
+      <div
+        id="simulatorGeneratedResponse"
+        class="simulator-result-box hidden"
+        aria-live="polite"
+      ></div>
+
+      <button
+        id="simulatorGenerateAgain"
+        class="simulator-main-button hidden"
+        type="button"
+      >
+        GENERATE ANOTHER RESPONSE
+      </button>
+    </div>
+
+    <!-- EXPERIMENT TWO: RESTRAINT METER -->
+
+    <div
+      id="simulatorRestraintPanel"
+      class="simulator-panel hidden"
+    >
+      <button
+        id="simulatorRestraintBack"
+        class="simulator-secondary-back"
+        type="button"
+      >
+        ← Return to Experiments
+      </button>
+
+      <p class="simulator-eyebrow">
+        EXPERIMENT 002
+      </p>
+
+      <h2>The Emotional Restraint Meter</h2>
+
+      <p id="simulatorRestraintQuestion"></p>
+
+      <div
+        id="simulatorRestraintAnswers"
+        class="simulator-options"
+      ></div>
+
+      <div class="simulator-meter">
+        <p>COMPOSURE REMAINING</p>
+
+        <div class="simulator-meter-track">
+          <div
+            id="simulatorRestraintFill"
+            class="simulator-meter-fill"
+          ></div>
+        </div>
+
+        <span id="simulatorRestraintValue">100%</span>
+      </div>
+
+      <p
+        id="simulatorRestraintFeedback"
+        class="simulator-feedback"
+        aria-live="polite"
+      ></p>
+    </div>
+
+    <!-- EXPERIMENT THREE: DENIAL MACHINE -->
+
+    <div
+      id="simulatorDenialPanel"
+      class="simulator-panel hidden"
+    >
+      <button
+        id="simulatorDenialBack"
+        class="simulator-secondary-back"
+        type="button"
+      >
+        ← Return to Experiments
+      </button>
+
+      <p class="simulator-eyebrow">
+        EXPERIMENT 003
+      </p>
+
+      <h2>The Affection Denial Machine</h2>
+
+      <p>
+        The subject is invited to deny
+        his alleged fondness for Enola.
+      </p>
+
+      <div class="simulator-denial-controls">
+        <button
+          id="simulatorDenyBtn"
+          class="simulator-main-button"
+          type="button"
+        >
+          I DENY EVERYTHING
+        </button>
+
+        <button
+          id="simulatorAdmitBtn"
+          class="simulator-main-button"
+          type="button"
+        >
+          PERHAPS I AM FOND OF ENOLA
+        </button>
+      </div>
+
+      <div
+        id="simulatorDenialResult"
+        class="simulator-result-box hidden"
+        aria-live="polite"
+      ></div>
+    </div>
+
+    <!-- EXPERIMENT FOUR: OVERTHINKING -->
+
+    <div
+      id="simulatorOverthinkingPanel"
+      class="simulator-panel hidden"
+    >
+      <button
+        id="simulatorOverthinkingBack"
+        class="simulator-secondary-back"
+        type="button"
+      >
+        ← Return to Experiments
+      </button>
+
+      <p class="simulator-eyebrow">
+        EXPERIMENT 004
+      </p>
+
+      <h2>The Intellectual Overthinking Laboratory</h2>
+
+      <p id="simulatorOverthinkingQuestion"></p>
+
+      <div
+        id="simulatorOverthinkingAnswers"
+        class="simulator-options"
+      ></div>
+
+      <p
+        id="simulatorOverthinkingFeedback"
+        class="simulator-feedback"
+        aria-live="polite"
+      ></p>
+    </div>
+
+    <!-- EXPERIMENT FIVE: FINAL REPORT -->
+
+    <div
+      id="simulatorReportPanel"
+      class="simulator-panel hidden"
+    >
+      <button
+        id="simulatorReportBack"
+        class="simulator-secondary-back"
+        type="button"
+      >
+        ← Return to Experiments
+      </button>
+
+      <p class="simulator-eyebrow">
+        FINAL CONFIDENTIAL ASSESSMENT
+      </p>
+
+      <h2>The Official Godfather Report</h2>
+
+      <div
+        id="simulatorReportContent"
+        class="simulator-report"
+      ></div>
+
+      <button
+        id="simulatorPrintBtn"
+        class="simulator-main-button"
+        type="button"
+      >
+        PRINT CONFIDENTIAL REPORT
+      </button>
+
+      <button
+        id="simulatorRestartBtn"
+        class="simulator-main-button"
+        type="button"
+      >
+        RESTART ALL EXPERIMENTS
+      </button>
+    </div>
+
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+
+  <audio
+    id="simulatorMusic"
+    src="godfathersimulator/simmusic.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF GODFATHER SIMULATOR
+========================================= -->
+
+<!-- =========================================
+     OPEN WHEN LETTERS
+     FOR THE MOMENTS ENOLA CANNOT BE THERE
+========================================= -->
+
+<section id="openWhenScreen" class="openwhen-screen hidden">
+
+  <div class="openwhen-container">
+
+    <!-- RETURN TO ARCHIVE -->
+
+    <button
+      id="openWhenBackBtn"
+      class="openwhen-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <!-- GRAND ENTRANCE -->
+
+    <header id="openWhenEntrance" class="openwhen-entrance">
+
+      <p class="openwhen-eyebrow">
+        PRIVATE CORRESPONDENCE FROM ENOLA
+      </p>
+
+      <h1>Open When...</h1>
+
+      <p class="openwhen-subtitle">
+        For the Moments When Words Are Needed
+      </p>
+
+      <div class="openwhen-ornament">
+        ✦ 💌 ✦
+      </div>
+
+      <p class="openwhen-introduction">
+        Godfather,
+        <br><br>
+        There may be moments when you need
+        a few words and I am not immediately there
+        to offer them.
+        <br><br>
+        So I have left some behind.
+        <br><br>
+        Ten letters.
+        Ten different moments.
+        <br><br>
+        Open whichever one you need.
+        <br><br>
+        There is no correct order,
+        no examination,
+        and absolutely no requirement
+        to pretend you're perfectly fine.
+        <br><br>
+        These are yours.
+      </p>
+
+      <button
+        id="openWhenBeginBtn"
+        class="openwhen-main-button"
+        type="button"
+      >
+        ENTER THE LETTER CHAMBER
+      </button>
+
+    </header>
+
+    <!-- LETTER COLLECTION -->
+
+    <div
+      id="openWhenCollection"
+      class="openwhen-collection hidden"
+    >
+
+      <p class="openwhen-eyebrow">
+        THE PRIVATE LETTER COLLECTION
+      </p>
+
+      <h2>Letters for Different Moments</h2>
+
+      <p class="openwhen-instruction">
+        Choose the letter that feels right for today.
+      </p>
+
+      <p
+        id="openWhenProgress"
+        class="openwhen-progress"
+        aria-live="polite"
+      >
+        0 OF 10 LETTERS OPENED
+      </p>
+
+      <button
+        id="openWhenRandomBtn"
+        class="openwhen-main-button"
+        type="button"
+      >
+        🎲 CHOOSE A LETTER FOR ME
+      </button>
+
+      <div
+        id="openWhenEnvelopeGallery"
+        class="openwhen-envelope-gallery"
+      ></div>
+
+    </div>
+
+    <!-- LETTER READING CHAMBER -->
+
+    <article
+      id="openWhenLetter"
+      class="openwhen-letter hidden"
+    >
+
+      <button
+        id="openWhenReturnBtn"
+        class="openwhen-secondary-back"
+        type="button"
+      >
+        ← Return to the Letters
+      </button>
+
+      <p
+        id="openWhenLetterNumber"
+        class="openwhen-eyebrow"
+      ></p>
+
+      <h2 id="openWhenLetterTitle"></h2>
+
+      <div class="openwhen-parchment">
+
+        <div
+          id="openWhenLetterContent"
+          class="openwhen-letter-content"
+        ></div>
+
+      </div>
+
+      <button
+        id="openWhenResealBtn"
+        class="openwhen-main-button"
+        type="button"
+      >
+        RESEAL THE LETTER
+      </button>
+
+    </article>
+
+    <!-- SECRET ELEVENTH LETTER -->
+
+    <div
+      id="openWhenFinale"
+      class="openwhen-finale hidden"
+    >
+
+      <p class="openwhen-eyebrow">
+        THE ELEVENTH LETTER
+      </p>
+
+      <h2>Open When You've Read Them All</h2>
+
+      <p class="openwhen-finale-subtitle">
+        A Final Letter From Enola
+      </p>
+
+      <div class="openwhen-parchment">
+
+        <div
+          id="openWhenFinalContent"
+          class="openwhen-letter-content"
+        ></div>
+
+      </div>
+
+      <button
+        id="openWhenFinalBackBtn"
+        class="openwhen-main-button"
+        type="button"
+      >
+        RETURN TO THE LETTERS
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+
+  <audio
+    id="openWhenMusic"
+    src="openwhen/openwhenmusic.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- =========================================
+     END OF OPEN WHEN LETTERS
+========================================= -->
+
+<!-- =====================================
+     HANNIBAL SCRAPBOOK
+===================================== -->
+
+<section
+  id="hannibalScrapbookScreen"
+  class="hannibal-scrapbook-screen hidden"
+  aria-label="Hannibal Scrapbook"
+>
+
+  <div class="hannibal-scrapbook-container">
+
+    <button
+      id="hannibalScrapbookBack"
+      class="hannibal-back-button"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <header class="hannibal-scrapbook-header">
+
+      <p class="hannibal-eyebrow">
+        THE GENTLEMAN'S PRIVATE ARCHIVE
+      </p>
+
+      <h1>Hannibal Lecter</h1>
+
+      <p class="hannibal-scrapbook-subtitle">
+        A Study in Elegance and Darkness
+      </p>
+
+      <div class="hannibal-divider">
+        ✦ 🩸 ✦
+      </div>
+
+      <p class="hannibal-scrapbook-intro">
+        A collection of carefully preserved moments.
+        Thirty-six fragments of a most peculiar gentleman.
+      </p>
+
+    </header>
+
+    <div class="hannibal-gallery-controls">
+
+      <span id="hannibalImageCount">
+        36 PIECES IN THE COLLECTION
+      </span>
+
+      <button
+        id="hannibalShuffleBtn"
+        class="hannibal-control-button"
+        type="button"
+      >
+        ✦ Shuffle Collection
+      </button>
+
+      <button
+        id="hannibalMusicBtn"
+        class="hannibal-control-button"
+        type="button"
+        aria-pressed="true"
+      >
+        ♫ Pause Music
+      </button>
+
+    </div>
+
+    <div
+      id="hannibalGallery"
+      class="hannibal-gallery"
+    ></div>
+
+  </div>
+
+  <!-- IMAGE VIEWER -->
+
+  <div
+    id="hannibalLightbox"
+    class="hannibal-lightbox hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+  >
+
+    <button
+      id="hannibalCloseLightbox"
+      class="hannibal-lightbox-close"
+      type="button"
+      aria-label="Close image viewer"
+    >
+      ✕
+    </button>
+
+    <button
+      id="hannibalPrevImage"
+      class="hannibal-lightbox-arrow hannibal-prev"
+      type="button"
+      aria-label="Previous image"
+    >
+      ❮
+    </button>
+
+    <figure class="hannibal-lightbox-figure">
+
+      <img
+        id="hannibalLightboxImage"
+        alt="Selected Hannibal scrapbook image"
+      >
+
+      <figcaption id="hannibalLightboxCaption"></figcaption>
+
+    </figure>
+
+    <button
+      id="hannibalNextImage"
+      class="hannibal-lightbox-arrow hannibal-next"
+      type="button"
+      aria-label="Next image"
+    >
+      ❯
+    </button>
+
+  </div>
+
+  <!-- SOUNDTRACK -->
+
+  <audio
+    id="hannibalScrapbookMusic"
+    src="hannibal/muzouke.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- =====================================
+     END HANNIBAL SCRAPBOOK
+===================================== -->
+
+<!-- =========================================
+     THE INTERROGATION ROOM
+========================================= -->
+
+<section
+  id="interrogationRoomScreen"
+  class="interrogation-screen hidden"
+  aria-label="The Interrogation Room"
+>
+
+  <div class="interrogation-container">
+
+    <!-- RETURN TO ARCHIVE -->
+
+    <button
+      id="interrogationBackBtn"
+      class="interrogation-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <!-- ENTRANCE -->
+
+    <div
+      id="interrogationEntrance"
+      class="interrogation-entrance"
+    >
+
+      <p class="interrogation-case-number">
+        CONFIDENTIAL • CASE NO. 001
+      </p>
+
+      <div class="interrogation-lamp">
+        <div class="interrogation-lamp-shade"></div>
+        <div class="interrogation-lamp-light"></div>
+      </div>
+
+      <h1>THE INTERROGATION ROOM</h1>
+
+      <p class="interrogation-subtitle">
+        An Investigation into the Curious Behaviour of Godfather
+      </p>
+
+      <div class="interrogation-dossier">
+
+        <p>
+          <span>SUBJECT:</span>
+          GODFATHER
+        </p>
+
+        <p>
+          <span>INVESTIGATOR:</span>
+          ENOLA
+        </p>
+
+        <p>
+          <span>CASE STATUS:</span>
+          HIGHLY SUSPICIOUS
+        </p>
+
+        <p>
+          <span>CLASSIFICATION:</span>
+          CONFIDENTIAL
+        </p>
+
+      </div>
+
+      <p class="interrogation-warning">
+        You have been summoned for questioning.
+        <br><br>
+        Ten questions await your response.
+        <br><br>
+        Honesty is encouraged.
+        Suspicious answers will be noted.
+      </p>
+
+      <button
+        id="interrogationBeginBtn"
+        class="interrogation-main-button"
+        type="button"
+      >
+        BEGIN INTERROGATION
+      </button>
+
+    </div>
+
+    <!-- QUESTION CHAMBER -->
+
+    <div
+      id="interrogationQuestions"
+      class="interrogation-questions hidden"
+    >
+
+      <p class="interrogation-case-number">
+        OFFICIAL INTERROGATION TRANSCRIPT
+      </p>
+
+      <p
+        id="interrogationProgress"
+        class="interrogation-progress"
+        aria-live="polite"
+      ></p>
+
+      <div class="interrogation-progress-track">
+        <div id="interrogationProgressFill"></div>
+      </div>
+
+      <div class="interrogation-question-card">
+
+        <p
+          id="interrogationQuestionNumber"
+          class="interrogation-question-number"
+        ></p>
+
+        <h2
+          id="interrogationQuestionText"
+          class="interrogation-question-text"
+        ></h2>
+
+        <label for="interrogationAnswer">
+          YOUR STATEMENT
+        </label>
+
+        <textarea
+          id="interrogationAnswer"
+          rows="6"
+          maxlength="3000"
+          placeholder="Enter your response here..."
+        ></textarea>
+
+        <p class="interrogation-answer-note">
+          You may skip questions or return to edit your answers.
+        </p>
+
+        <div class="interrogation-navigation">
+
+          <button
+            id="interrogationPreviousBtn"
+            class="interrogation-secondary-button"
+            type="button"
+          >
+            ← Previous
+          </button>
+
+          <button
+            id="interrogationNextBtn"
+            class="interrogation-main-button"
+            type="button"
+          >
+            Next Question →
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- REVIEW SCREEN -->
+
+    <div
+      id="interrogationReview"
+      class="interrogation-review hidden"
+    >
+
+      <p class="interrogation-case-number">
+        FINAL TRANSCRIPT REVIEW
+      </p>
+
+      <h2>Review Your Statements</h2>
+
+      <p class="interrogation-review-intro">
+        Your answers have been recorded.
+        Review them before submitting your case file.
+      </p>
+
+      <div id="interrogationReviewList"></div>
+
+      <div class="interrogation-navigation">
+
+        <button
+          id="interrogationEditBtn"
+          class="interrogation-secondary-button"
+          type="button"
+        >
+          ← Edit Answers
+        </button>
+
+        <button
+          id="interrogationSubmitBtn"
+          class="interrogation-main-button"
+          type="button"
+        >
+          SUBMIT CASE FILE
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- FINAL VERDICT -->
+
+    <div
+      id="interrogationVerdict"
+      class="interrogation-verdict hidden"
+    >
+
+      <p class="interrogation-case-number">
+        CASE NO. 001 • CLOSED
+      </p>
+
+      <h2>INVESTIGATION COMPLETE</h2>
+
+      <div class="interrogation-verdict-stamp">
+        GUILTY
+      </div>
+
+      <div class="interrogation-verdict-text">
+
+        <p>
+          After careful examination, the subject
+          has been found guilty of:
+        </p>
+
+        <ul>
+          <li>Being unnecessarily mysterious.</li>
+          <li>Possessing questionable levels of intelligence.</li>
+          <li>Tolerating Enola's nonsense.</li>
+          <li>Displaying suspiciously interesting behaviour.</li>
+        </ul>
+
+        <p class="interrogation-sentence">
+          SENTENCE:
+          Continued association with Enola.
+        </p>
+
+        <p>
+          No appeals will be entertained.
+        </p>
+
+      </div>
+
+      <button
+        id="interrogationDownloadBtn"
+        class="interrogation-main-button"
+        type="button"
+      >
+        DOWNLOAD CASE FILE
+      </button>
+
+      <button
+        id="interrogationRestartBtn"
+        class="interrogation-secondary-button"
+        type="button"
+      >
+        BEGIN A NEW INTERROGATION
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- REUSES THE HOMEPAGE SOUNDTRACK -->
+
+  <audio
+    id="interrogationMusic"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- =========================================
+     END INTERROGATION ROOM
+========================================= -->
+
+<!-- =====================================
+     EVIDENCE BOARD
+     CASE NO. 002
+===================================== -->
+
+<section
+  id="evidenceBoardScreen"
+  class="evidence-screen hidden"
+  aria-label="Evidence Board"
+>
+
+  <div class="evidence-container">
+
+    <button
+      id="evidenceBackBtn"
+      class="evidence-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <header class="evidence-header">
+
+      <p class="evidence-eyebrow">
+        CONFIDENTIAL • CASE NO. 002
+      </p>
+
+      <h1>The Evidence Board</h1>
+
+      <p class="evidence-subtitle">
+        An Investigation into Godfather's Suspicious Affection
+      </p>
+
+      <p class="evidence-introduction">
+        Godfather,
+        <br><br>
+        I've been collecting evidence against you.
+        <br><br>
+        Unfortunately for you, I have screenshots.
+        <br><br>
+        You may examine the evidence,
+        but I cannot promise you'll be found innocent.
+      </p>
+
+    </header>
+
+    <!-- INVESTIGATION STATUS -->
+
+    <div class="evidence-status">
+
+      <p id="evidenceProgress" aria-live="polite">
+        0 OF 5 PIECES EXAMINED
+      </p>
+
+      <span>
+        INVESTIGATION ONGOING
+      </span>
+
+    </div>
+
+    <!-- THE CORKBOARD -->
+
+    <div class="evidence-board">
+
+      <div class="evidence-board-heading">
+        THE CASE AGAINST GODFATHER
+      </div>
+
+      <div
+        id="evidenceGallery"
+        class="evidence-gallery"
+      ></div>
+
+      <div class="evidence-board-footer">
+        ALL STATEMENTS HAVE BEEN PRESERVED.
+      </div>
+
+    </div>
+
+    <!-- INVESTIGATION NOTES -->
+
+    <div class="evidence-notebook">
+
+      <h2>Investigator's Notes</h2>
+
+      <p>
+        Observation 001:
+        Subject has been caught using suspiciously
+        affectionate language.
+      </p>
+
+      <p>
+        Observation 002:
+        Subject occasionally makes statements
+        that require further investigation.
+      </p>
+
+      <p>
+        Observation 003:
+        Subject appears to believe that
+        Enola forgets things.
+      </p>
+
+      <p>
+        This assumption is incorrect.
+      </p>
+
+    </div>
+
+    <!-- FINAL VERDICT -->
+
+    <div
+      id="evidenceVerdict"
+      class="evidence-verdict hidden"
+    >
+
+      <p class="evidence-eyebrow">
+        INVESTIGATION COMPLETE
+      </p>
+
+      <h2>The Final Verdict</h2>
+
+      <div class="evidence-stamp">
+        GUILTY
+      </div>
+
+      <p>
+        After examining all five pieces of evidence,
+        Godfather has been found guilty of:
+      </p>
+
+      <ul>
+        <li>Suspicious use of the L-word.</li>
+        <li>Calling Enola baby girl.</li>
+        <li>Making blush worthy statements.</li>
+        <li>Using lyrics as an excuse.</li>
+        <li>Assuming Enola would forget.</li>
+      </ul>
+
+      <p class="evidence-sentence">
+        SENTENCE:
+        Every suspicious statement will be remembered
+        and occasionally brought up again.
+      </p>
+
+      <p>
+        No appeals will be entertained.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- IMAGE VIEWER -->
+
+  <div
+    id="evidenceLightbox"
+    class="evidence-lightbox hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Evidence viewer"
+  >
+
+    <div class="evidence-lightbox-content">
+
+      <button
+        id="evidenceCloseBtn"
+        class="evidence-close"
+        type="button"
+        aria-label="Close evidence"
+      >
+        ✕
+      </button>
+
+      <p id="evidenceLightboxNumber"></p>
+
+      <img
+        id="evidenceLightboxImage"
+        alt="Enlarged evidence screenshot"
+      >
+
+      <h2 id="evidenceLightboxTitle"></h2>
+
+      <p id="evidenceLightboxNote"></p>
+
+      <div class="evidence-lightbox-navigation">
+
+        <button
+          id="evidencePreviousBtn"
+          type="button"
+        >
+          ← Previous
+        </button>
+
+        <button
+          id="evidenceNextBtn"
+          type="button"
+        >
+          Next Evidence →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- REUSED SOUNDTRACK -->
+
+  <audio
+    id="evidenceMusic"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- END EVIDENCE BOARD -->
+
+<!-- =====================================
+     THE FINAL CONFESSION
+===================================== -->
+
+<section
+  id="finalConfessionScreen"
+  class="confession-screen hidden"
+  aria-label="The Final Confession"
+>
+
+  <div class="confession-container">
+
+    <button
+      id="confessionBackBtn"
+      class="confession-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <!-- SEALED LETTER -->
+
+    <div
+      id="confessionEntrance"
+      class="confession-entrance"
+    >
+
+      <p class="confession-eyebrow">
+        THE FINAL LETTER • PRIVATE CORRESPONDENCE
+      </p>
+
+      <h1>The Final Confession</h1>
+
+      <p class="confession-subtitle">
+        The One Thing I Haven't Quite Said
+      </p>
+
+      <p class="confession-introduction">
+        You've made it all the way here.
+        <br><br>
+        I suppose there's one last thing
+        I should tell you.
+      </p>
+
+      <button
+        id="confessionEnvelope"
+        class="confession-envelope"
+        type="button"
+        aria-label="Open the final letter"
+      >
+
+        <span class="confession-envelope-flap"></span>
+
+        <span class="confession-wax-seal">
+          ✦
+        </span>
+
+        <span class="confession-envelope-label">
+          FOR GODFATHER
+        </span>
+
+      </button>
+
+      <button
+        id="confessionOpenBtn"
+        class="confession-main-button"
+        type="button"
+      >
+        BREAK THE FINAL SEAL
+      </button>
+
+    </div>
+
+    <!-- LETTER -->
+
+    <article
+      id="confessionLetter"
+      class="confession-letter hidden"
+    >
+
+      <p class="confession-eyebrow">
+        A FINAL LETTER FROM ENOLA
+      </p>
+
+      <h2>The One Thing I Haven't Quite Said</h2>
+
+      <div class="confession-parchment">
+
+        <div id="confessionLetterContent"></div>
+
+      </div>
+
+      <div class="confession-actions">
+
+        <button
+          id="confessionResealBtn"
+          class="confession-main-button"
+          type="button"
+        >
+          RESEAL THE LETTER
+        </button>
+
+        <button
+          id="confessionReturnBtn"
+          class="confession-secondary-button"
+          type="button"
+        >
+          RETURN TO THE ARCHIVE
+        </button>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- REUSED MUSIC -->
+
+  <audio
+    id="confessionMusic"
+    src="openwhen/openwhenmusic.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- END FINAL CONFESSION -->
+
+<!-- =====================================
+     THE LISTENING OBLIGATION
+===================================== -->
+
+<section
+  id="listeningObligationScreen"
+  class="listening-screen hidden"
+  aria-label="The Listening Obligation"
+>
+
+  <div class="listening-app">
+
+    <!-- TOP NAVIGATION -->
+
+    <nav class="listening-nav">
+
+      <button
+        id="listeningBackBtn"
+        class="listening-back"
+        type="button"
+      >
+        ← Archive
+      </button>
+
+      <span class="listening-brand">
+        ENOLA<span>♫</span>
+      </span>
+
+      <span class="listening-private">
+        PRIVATE PLAYLIST
+      </span>
+
+    </nav>
+
+    <!-- PLAYLIST HEADER -->
+
+    <header class="listening-header">
+
+      <div class="listening-cover-wrap">
+
+        <img
+          src="myplaylist/playlistbckg.jpg"
+          alt="The Listening Obligation playlist cover"
+          class="listening-cover"
+        >
+
+      </div>
+
+      <div class="listening-header-info">
+
+        <p class="listening-type">
+          ENOLA'S PRIVATE COLLECTION
+        </p>
+
+        <h1>The Listening Obligation</h1>
+
+        <p class="listening-tagline">
+          An Unsolicited Education in Enola's Music Taste
+        </p>
+
+        <p class="listening-description">
+          Hiii Godfather!!
+          <br><br>
+          I made you a playlist.
+        <br><br>
+        The playlist is a blend of alternative R&B, bedroom pop, and indie music, filled with dreamy melodies, warm rhythms, and a little melancholy. It feels intimate and nostalgic, like lying in bed with the lights off or driving through an empty city at night. 
+        <br><br>
+        Some songs feel playful and comforting, while others carry a sense of longing, attraction, and emotions that are difficult to explain. It's the kind of music you don't just listen to; you get lost in it.
+          <br><br>
+          I know this isn't exactly your kind of music,
+          but I think you should give it a chance!
+          <br><br>
+          And you have to listen to everything whether you like it or not!!
+           the buttons below give a link to be a collaborator, and the other is alink to the playlist.
+          <br><br>
+          So listen properly before you start judging
+          my music taste!!
+          <br><br>
+          You're allowed to complain afterwards.
+          <br><br>
+          Enola 
+        </p>
+
+        <p id="listeningSongCount" class="listening-song-count"></p>
+
+      </div>
+
+    </header>
+
+    <!-- PLAYLIST ACTIONS -->
+
+    <div class="listening-actions">
+
+      <button
+        id="listeningMainPlay"
+        class="listening-big-play"
+        type="button"
+        aria-label="Play playlist"
+      >
+        ▶
+      </button>
+
+      <button
+        id="listeningShuffle"
+        class="listening-action-button"
+        type="button"
+        aria-pressed="false"
+      >
+        🔀 Shuffle
+      </button>
+
+      <a
+        id="listeningSpotifyLink"
+        class="listening-spotify-button"
+        href="https://open.spotify.com/playlist/2J6nXJvrTzyXxjGTEk1YAu?si=G1_5py0GTbOOG1KK4yo1Yw&amp;utm_source=copy-link&amp;pt=06641dfd461b773bc9e52102a8d4b8af&amp;pi=rVTmBfEkRia8w"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ♫ Listen on Spotify
+      </a>
+
+      <a
+        class="listening-collab-button"
+        href="https://open.spotify.com/playlist/2J6nXJvrTzyXxjGTEk1YAu?si=XnWiqGrYTreNaERz1bCYTg&amp;utm_source=copy-link&amp;pt=156bf4c81865d7ca9055cb377a2f5c1c&amp;pi=KqPgT274Q8Gxb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ＋ Become a Collaborator
+      </a>
+
+    </div>
+
+    <!-- TRACKLIST -->
+
+    <div class="listening-tracklist">
+
+      <div class="listening-tracklist-heading">
+
+        <span>#</span>
+        <span>TITLE</span>
+        <span>ARTIST</span>
+        <span>♫</span>
+
+      </div>
+
+      <div
+        id="listeningTracks"
+        class="listening-tracks"
+      ></div>
+
+    </div>
+
+    <!-- BOTTOM PLAYER -->
+
+    <div class="listening-player">
+
+      <div class="listening-now-playing">
+
+        <img
+          id="listeningNowCover"
+          src="myplaylist/playlistbckg.jpg"
+          alt="Playlist cover"
+        >
+
+        <div>
+          <strong id="listeningNowTitle">
+            Choose a song
+          </strong>
+
+          <span id="listeningNowArtist">
+            Enola's Playlist
+          </span>
+        </div>
+
+        <div
+          id="listeningEqualizer"
+          class="listening-equalizer"
+          aria-hidden="true"
+        >
+          <i></i><i></i><i></i><i></i>
+        </div>
+
+      </div>
+
+      <div class="listening-player-center">
+
+        <div class="listening-player-buttons">
+
+          <button
+            id="listeningPrevious"
+            type="button"
+            aria-label="Previous song"
+          >
+            ⏮
+          </button>
+
+          <button
+            id="listeningPlayPause"
+            class="listening-player-play"
+            type="button"
+            aria-label="Play"
+          >
+            ▶
+          </button>
+
+          <button
+            id="listeningNext"
+            type="button"
+            aria-label="Next song"
+          >
+            ⏭
+          </button>
+
+          <button
+            id="listeningRepeat"
+            type="button"
+            aria-label="Repeat mode"
+            aria-pressed="false"
+          >
+            🔁
+          </button>
+
+        </div>
+
+        <div class="listening-progress">
+
+          <span id="listeningCurrentTime">0:00</span>
+
+          <input
+            id="listeningSeek"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Song progress"
+          >
+
+          <span id="listeningDuration">0:00</span>
+
+        </div>
+
+      </div>
+
+      <div class="listening-volume">
+
+        <span>♫</span>
+
+        <input
+          id="listeningVolume"
+          type="range"
+          min="0"
+          max="100"
+          value="65"
+          aria-label="Volume"
+        >
+
+      </div>
+
+    </div>
+
+    <audio
+      id="listeningAudio"
+      preload="metadata"
+    ></audio>
+
+  </div>
+
+</section>
+
+<!-- END LISTENING OBLIGATION -->
+
+<!-- =========================================
+     THE DEVOTION CHAMBER
+========================================= -->
+
+<section
+  id="devotionChamberScreen"
+  class="devotion-screen hidden"
+  aria-label="The Devotion Chamber"
+>
+
+  <div class="devotion-container">
+
+    <!-- RETURN TO ARCHIVE -->
+
+    <button
+      id="devotionBackBtn"
+      class="devotion-back"
+      type="button"
+    >
+      ← Return to the Archive
+    </button>
+
+    <!-- ENTRANCE -->
+
+    <div
+      id="devotionEntrance"
+      class="devotion-entrance"
+    >
+
+      <p class="devotion-eyebrow">
+        A PRIVATE LISTENING EXPERIENCE
+      </p>
+
+      <h1>The Devotion Chamber</h1>
+
+      <p class="devotion-subtitle">
+        worship or love
+      </p>
+
+      <p class="devotion-artist">
+        THEM & I
+      </p>
+
+      <div class="devotion-ornament">
+        ✦ 🥀 ✦
+      </div>
+
+      <p class="devotion-introduction">
+        Of all the songs you could have become
+        obsessed with...
+        <br><br>
+        You chose this one.
+        <br><br>
+        So I made you somewhere to listen.
+      </p>
+
+      <button
+        id="devotionEnterBtn"
+        class="devotion-main-button"
+        type="button"
+      >
+        ENTER THE CHAMBER
+      </button>
+
+    </div>
+
+    <!-- MUSIC CHAMBER -->
+
+    <div
+      id="devotionMusicRoom"
+      class="devotion-music-room hidden"
+    >
+
+      <p class="devotion-eyebrow">
+        THE LISTENING CHAMBER
+      </p>
+
+      <h2>worship or love</h2>
+
+      <p class="devotion-artist">
+        THEM & I
+      </p>
+
+      <!-- VINYL RECORD -->
+
+      <div class="devotion-record-stage">
+
+        <div
+          id="devotionVinyl"
+          class="devotion-vinyl"
+          aria-hidden="true"
+        >
+
+          <div class="devotion-vinyl-label">
+            <span>THEM & I</span>
+            <small>worship or love</small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MUSIC CONTROLS -->
+
+      <div class="devotion-player">
+
+        <button
+          id="devotionPlayBtn"
+          class="devotion-play-button"
+          type="button"
+          aria-label="Play song"
+        >
+          ▶
+        </button>
+
+        <div class="devotion-progress">
+
+          <span id="devotionCurrentTime">0:00</span>
+
+          <input
+            id="devotionSeek"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Song progress"
+          >
+
+          <span id="devotionDuration">0:00</span>
+
+        </div>
+
+        <button
+          id="devotionReplayBtn"
+          class="devotion-secondary-button"
+          type="button"
+        >
+          ↻ Replay
+        </button>
+
+      </div>
+
+      <div class="devotion-room-actions">
+
+        <button
+          id="devotionLyricsBtn"
+          class="devotion-main-button"
+          type="button"
+        >
+          📜 THE LIVING LYRICS
+        </button>
+
+        <button
+          id="devotionChoicesBtn"
+          class="devotion-secondary-button"
+          type="button"
+        >
+          WORSHIP OR LOVE?
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- LIVING LYRICS -->
+
+    <div
+      id="devotionLyricsRoom"
+      class="devotion-lyrics-room hidden"
+    >
+
+      <p class="devotion-eyebrow">
+        WORDS IN MOTION
+      </p>
+
+      <h2>The Living Lyrics</h2>
+
+      <p class="devotion-lyrics-intro">
+        Let the words follow the music.
+      </p>
+
+      <div class="devotion-live-lyrics">
+
+    <div class="devotion-lyrics-header">
+        <span class="devotion-live-indicator">
+            <span class="devotion-live-dot"></span>
+            LIVE LYRICS
+        </span>
+
+        <span class="devotion-lyrics-song">
+            worship or love • Them & I
+        </span>
+    </div>
+
+    <div
+        id="devotionLyricsContainer"
+        class="devotion-lyrics-container"
+        aria-label="Synchronized lyrics"
+    ></div>
+
+    <div class="devotion-lyrics-footer">
+        <span>✦ Follow the music ✦</span>
+    </div>
+
+</div>
+      <p class="devotion-lyrics-hint">
+        Select a line to jump to that moment.
+      </p>
+
+      <button
+        id="devotionLyricsBackBtn"
+        class="devotion-secondary-button"
+        type="button"
+      >
+        ← Return to the Music
+      </button>
+
+    </div>
+
+    <!-- WORSHIP OR LOVE -->
+
+    <div
+      id="devotionChoicesRoom"
+      class="devotion-choices-room hidden"
+    >
+
+      <p class="devotion-eyebrow">
+        A QUESTION WITHOUT AN EASY ANSWER
+      </p>
+
+      <h2>Worship or Love?</h2>
+
+      <p class="devotion-choice-intro">
+        Two words.
+        <br>
+        Two different meanings.
+        <br><br>
+        Which would you choose?
+      </p>
+
+      <div class="devotion-choice-grid">
+
+        <button
+          id="devotionWorshipBtn"
+          class="devotion-choice-card"
+          type="button"
+        >
+          <span>Ⅰ</span>
+          <strong>WORSHIP</strong>
+          <small>
+            To admire something so deeply
+            that it almost feels unreal.
+          </small>
+        </button>
+
+        <button
+          id="devotionLoveBtn"
+          class="devotion-choice-card"
+          type="button"
+        >
+          <span>Ⅱ</span>
+          <strong>LOVE</strong>
+          <small>
+            To see something as it is
+            and still choose to care.
+          </small>
+        </button>
+
+      </div>
+
+      <div
+        id="devotionChoiceResult"
+        class="devotion-choice-result hidden"
+        aria-live="polite"
+      ></div>
+
+      <button
+        id="devotionNeitherBtn"
+        class="devotion-secret-button hidden"
+        type="button"
+      >
+        WHAT IF IT'S NEITHER?
+      </button>
+
+      <button
+        id="devotionChoicesBackBtn"
+        class="devotion-secondary-button"
+        type="button"
+      >
+        ← Return to the Music
+      </button>
+
+    </div>
+
+    <!-- PERSONAL NOTE -->
+
+    <div
+      id="devotionNoteRoom"
+      class="devotion-note-room hidden"
+    >
+
+      <p class="devotion-eyebrow">
+        A LITTLE NOTE FROM ENOLA
+      </p>
+
+      <h2>For Godfather</h2>
+
+      <div class="devotion-parchment">
+
+        <div id="devotionPersonalNote"></div>
+
+      </div>
+
+      <button
+        id="devotionEndingBtn"
+        class="devotion-main-button"
+        type="button"
+      >
+        ONE LAST THING
+      </button>
+
+    </div>
+
+    <!-- SECRET ENDING -->
+
+    <div
+      id="devotionEndingRoom"
+      class="devotion-ending-room hidden"
+    >
+
+      <p class="devotion-eyebrow">
+        THE FINAL NOTE
+      </p>
+
+      <h2>Some Things Stay With Us</h2>
+
+      <p class="devotion-ending-text">
+        I don't know exactly what this song means to you.
+        <br><br>
+        I just know you've made me remember it.
+      </p>
+
+      <div class="devotion-ornament">
+        ✦ 🥀 ✦
+      </div>
+
+      <button
+        id="devotionStartAgainBtn"
+        class="devotion-main-button"
+        type="button"
+      >
+        LISTEN AGAIN
+      </button>
+
+      <button
+        id="devotionFinalBackBtn"
+        class="devotion-secondary-button"
+        type="button"
+      >
+        RETURN TO THE ARCHIVE
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- AUDIO -->
+
+  <audio
+    id="devotionAudio"
+    src="devotion/worshiporlove.mp3"
+    preload="metadata"
+  ></audio>
+
+</section>
+
+<!-- END DEVOTION CHAMBER -->
+
+    <script src="script.js"></script>
+
+
+
+
+</body>
+</html>
