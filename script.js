@@ -7316,31 +7316,31 @@ window.closeIntellectualTrials = closeTrialRoom;
     const evidence = [
         {
             title: "The Capital L",
-            image: "evidence/e1.jpg",
+            image: "evidence/e1.jpeg",
             note:
                 "You told me you Loved me!! And you used a capital L instead of a small one, which obviously means you meant it!. Don't even try explaining this one away !!"
         },
         {
             title: "The Suspicious Picture",
-            image: "evidence/e2.jpg",
+            image: "evidence/e2.jpeg",
             note:
                 "Remember when you sent me that picture saying the bite down there seemed insufficient...? Yeah, I still blush about it till this day!."
         },
         {
             title: "Baby Girl",
-            image: "evidence/e3.jpg",
+            image: "evidence/e3.jpeg",
             note:
                 "You called me baby girl!! I don't think you understand how funny it is that I have actual evidence of this. I'm never letting you forget it!!"
         },
         {
             title: "The Lyric Excuse",
-            image: "evidence/e4.jpg",
+            image: "evidence/e4.jpeg",
             note:
                 "You said it was just a lyric, but I'm not convinced. You can keep saying that, but I've already decided you meant it!!"
         },
         {
             title: "The First Love You",
-            image: "evidence/e5.jpg",
+            image: "evidence/e5.jpeg",
             note:
                 "The first time you told me 'love you'!! You probably thought I'd forget, but unfortunately for you, I have screenshots."
         }
